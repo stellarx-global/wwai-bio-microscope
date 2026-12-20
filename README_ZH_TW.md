@@ -2,7 +2,7 @@
 
 # Wwai Bio Microscope：212 張真實光學顯微玻片與 AI 生物連接器
 
-**[ 官方網站 ](https://wwaibio.com/zh-Hans)** · **[ 線上標本庫 ](https://wwaibio.com/zh-Hans/specimens)** · **[ 生物科普問答 ](https://wwaibio.com/zh-Hans/qa)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-TW)** · **[ iOS App ](https://apps.apple.com/tw/app/wwai/id6800639725)** · **[ 系統架構 ](ARCHITECTURE.md)** · **[ 安全與隱私 ](SECURITY.md)**
+**[ 官方網站 ](https://wwaibio.com/zh-Hant)** · **[ 線上標本庫 ](https://wwaibio.com/zh-Hant/specimens)** · **[ 生物科普問答 ](https://wwaibio.com/zh-Hant/qa)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-TW)** · **[ iOS App ](https://apps.apple.com/tw/app/wwai/id6800639725)** · **[ 系統架構 ](ARCHITECTURE.md)** · **[ 安全與隱私 ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
 
@@ -71,9 +71,9 @@
 ## 完整標本與觀察指南索引（848 個已驗證頁面）
 
 - [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
 - [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale)
 
@@ -89,7 +89,7 @@
 ## 發布單位與支援
 
 - **Publisher**: **STELLARX GLOBAL PRIVATE LIMITED** (Singapore UEN `202548605M`)
-- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [中文版](https://wwaibio.com/zh-Hans)
+- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [中文版](https://wwaibio.com/zh-Hant)
 - **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-TW) · [App Store (`id6800639725`)](https://apps.apple.com/tw/app/wwai/id6800639725)
 - **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
 - **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
