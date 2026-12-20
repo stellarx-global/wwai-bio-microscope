@@ -1,0 +1,12 @@
+{
+  "name": "wwai-bio-microscope",
+  "version": "1.0.0",
+  "description": "Search and inspect 212 real optical biology microscope slides with calibrated micron scale bars and NGSS standard mapping.",
+  "contextFileName": "GEMINI_CONTEXT.md",
+  "mcpServers": {
+    "wwai-bio": {
+      "httpUrl": "https://mcp.wwaibio.com/mcp",
+      "timeout": 15000
+    }
+  }
+}

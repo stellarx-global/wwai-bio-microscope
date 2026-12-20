@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wwai-bio-microscope",
+  "displayName": "Wwai Bio Microscope",
+  "version": "1.0.0",
+  "description": "Search and inspect 212 real optical biology microscope slides with calibrated micron scale bars, NGSS standard mapping, and an interactive side-pane viewer.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "STELLARX GLOBAL PRIVATE LIMITED",
+    "email": "support@wwaibio.com",
+    "url": "https://wwaibio.com"
+  },
+  "homepage": "https://wwaibio.com",
+  "repository": "https://github.com/stellarx-global/wwai-bio-microscope",
+  "license": "Proprietary",
+  "keywords": [
+    "biology",
+    "microscope",
+    "microscopy",
+    "histology",
+    "botany",
+    "cell-biology",
+    "science",
+    "ngss",
+    "education"
+  ],
+  "suggestedPrompts": [
+    "Find real microscope slides for NGSS MS-LS1-2 cell structure lessons.",
+    "Open the onion-epidermis microscope slide in the side pane with its micron scale bar.",
+    "Create an observation worksheet using the guide for why onion skin appears transparent."
+  ]
+}

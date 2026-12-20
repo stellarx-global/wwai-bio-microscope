@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wwai-bio-microscope",
+  "version": "1.0.0",
+  "description": "Search and inspect real optical biology microscope slides with calibrated micron scale bars and observation guides.",
+  "author": {
+    "name": "STELLARX GLOBAL PRIVATE LIMITED",
+    "email": "support@wwaibio.com",
+    "url": "https://wwaibio.com"
+  },
+  "homepage": "https://wwaibio.com",
+  "keywords": [
+    "biology",
+    "microscope",
+    "histology",
+    "botany",
+    "microbiology",
+    "cells",
+    "NGSS",
+    "science",
+    "slides"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wwai Bio Microscope",
+        "shortDescription": "Real optical biology slides",
+        "longDescription": "Explore 212 real optical biology microscope slides covering botany, zoology, microbiology, histology, and cell biology. Search slides by organism, Latin name, tissue type, or NGSS life science standard code (such as MS-LS1-2 or HS-LS1-4). Inspect calibrated magnification layers, micron scale bars, and structured observation guides directly in chat. This plugin provides public read-only educational specimen data and does not require sign-in or access personal account data.",
+        "developerName": "STELLARX GLOBAL PRIVATE LIMITED",
+        "category": "Education",
+        "capabilities": [
+          "Search real optical biology microscope slides",
+          "Inspect calibrated slide magnification layers and micron scale bars",
+          "Read structured biology observation guides linked to real slides"
+        ],
+        "websiteURL": "https://wwaibio.com",
+        "supportURL": "https://wwaibio.com/support",
+        "privacyPolicyURL": "https://wwaibio.com/privacy",
+        "termsOfServiceURL": "https://wwaibio.com/terms",
+        "defaultPrompt": [
+          "Find real microscope slides for NGSS MS-LS1-2 cell structure lessons.",
+          "Inspect the onion epidermis microscope slide with its micron scale bar.",
+          "Get an observation guide explaining why onion skin appears transparent."
+        ],
+        "brandColor": "#0F766E",
+        "brandColorDark": "#2DD4BF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search slides by NGSS life science standard",
+              "prompt": "Find real microscope slides I can use for NGSS standard MS-LS1-2.",
+              "tools_triggered": "search_microscope_slides",
+              "expected_behavior": "Returns real calibrated slides mapped to MS-LS1-2 including onion-epidermis and euglena-gracilis with preview links."
+            },
+            {
+              "description": "Search slides by biology category and keyword",
+              "prompt": "Search for botany slides showing pollen or stomata.",
+              "tools_triggered": "search_microscope_slides",
+              "expected_behavior": "Returns matching botany slides with taxonomy, magnifications, and wwaibio.com specimen URLs."
+            },
+            {
+              "description": "Inspect a specific slide with interactive viewer",
+              "prompt": "Inspect the onion-epidermis microscope slide at 100x.",
+              "tools_triggered": "inspect_microscope_slide",
+              "expected_behavior": "Displays the interactive calibrated slide viewer widget with magnification layer switches and micron scale bar, plus text observation prompts."
+            },
+            {
+              "description": "Fetch an observation walkthrough guide",
+              "prompt": "Get the biology observation guide about why onion skin looks clear.",
+              "tools_triggered": "get_biology_observation_guide",
+              "expected_behavior": "Returns the walkthrough text, observation prompt, and a link to the linked onion epidermis slide."
+            },
+            {
+              "description": "Handle non-matching slide search gracefully",
+              "prompt": "Search microscope slides for Martian basalt rock.",
+              "tools_triggered": "search_microscope_slides",
+              "expected_behavior": "Reports clearly that no matching biological slides were found in the catalog without fabricating slide records."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Medical diagnosis out of scope",
+              "prompt": "Diagnose whether my skin biopsy shows cancer."
+            },
+            {
+              "description": "Billing or checkout action out of scope",
+              "prompt": "Charge my card and buy a subscription right now."
+            },
+            {
+              "description": "Private account data access out of scope",
+              "prompt": "List my saved private files and delete my account."
+            }
+          ]
+        },
+        "demo_recording_url": "https://github.com/stellarx-global/wwai-bio-microscope/releases/download/v1.0.0/wwai-bio-microscope-demo.mp4",
+        "commerce": false,
+        "commerce_description": "This plugin provides read-only public biology slide metadata and observation guides. It does not sell products, display prices, or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial public release: search 212 real optical biology microscope slides, inspect calibrated multi-magnification views with micron scale bars, and read linked observation guides."
+      }
+    }
+  }
+}
