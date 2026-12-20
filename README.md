@@ -76,8 +76,12 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 - [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
 - [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
 - [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [繁體中文標本全表（212 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
+- [繁體中文觀察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale)
+- [Official Web MCP Guide](https://wwaibio.com/mcp)
+- [Machine-Readable Site Index (`llms.txt`)](https://wwaibio.com/llms.txt)
 
 ## Demo Prompts & Video
 
@@ -91,7 +95,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 ## Publisher & Support
 
 - **Publisher**: **STELLARX GLOBAL PRIVATE LIMITED** (Singapore UEN `202548605M`)
-- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [中文版](https://wwaibio.com/zh-Hans)
+- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [简体中文](https://wwaibio.com/zh-Hans) · [繁體中文](https://wwaibio.com/zh-Hant)
 - **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en) · [App Store (`id6800639725`)](https://apps.apple.com/us/app/wwai/id6800639725)
 - **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
 - **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
