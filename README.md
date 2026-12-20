@@ -6,6 +6,8 @@
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
 
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Wwai%20Bio%20Microscope&connectorUrl=https%3A%2F%2Fmcp.wwaibio.com%2Fmcp) [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.wwaibio/microscope/badges/score.svg)](https://glama.ai/mcp/connectors/com.wwaibio/microscope) [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.wwaibio%2Fmicroscope-2563EB)](https://registry.modelcontextprotocol.io/v0/servers?search=wwaibio)
+
 </div>
 
 ---
