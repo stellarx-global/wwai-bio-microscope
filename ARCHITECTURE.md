@@ -1,0 +1,46 @@
+# Architecture Overview — Wwai Bio Microscope MCP
+
+<div align="center">
+
+**[ Official Website ](https://wwaibio.com/)** · **[ Specimen Atlas ](docs/SPECIMEN_ATLAS_EN.md)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en)** · **[ iOS App ](https://apps.apple.com/us/app/wwai/id6800639725)** · **[ Security ](SECURITY.md)**
+
+</div>
+
+---
+
+## High-Level Design
+
+`wwai-bio-microscope` exposes a thin, **stateless, public read-only** Streamable HTTP MCP gateway (`https://mcp.wwaibio.com/mcp`) backed by calibrated optical microscopy data served by `wwaibio.com`.
+
+```text
+AI Agent (ChatGPT / Claude / Antigravity / Gemini CLI / VS Code @mcp)
+        │  HTTPS POST /mcp (Streamable HTTP, No Auth, CORS *)
+        ▼
+OCI Load Balancer (Pure IPv4 A record · TLS 1.2 · SNI)
+        │
+        ▼
+Redundant Stateless wwai-mcp Nodes (gray2 & heart · Node.js 22)
+        │  In-memory read cache (212 specimens · 25 interactive · 212 guides)
+        ▼
+Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
+```
+
+## Key Engineering Principles
+
+1. **Zero Fabricated Imagery**: All 212 specimens are real prepared biological slides digitized optically with calibrated `px_per_um` metadata.
+2. **Strict Access-Boundary Enforcement**:
+   - **25 open interactive specimens** return calibrated WebP tile layers and render inside `ui://widget/slide-viewer.html`.
+   - **187 controlled specimens** return only `cover_preview_url`, taxonomy metadata, and the canonical `https://wwaibio.com/specimens/<slug>` URL (`sources: []`, zero deep-zoom tile leakage).
+3. **Cross-Platform Shared Knowledge Graph**:
+   - **Web**: [`wwaibio.com`](https://wwaibio.com/) (EN) & [`wwaibio.com/zh-Hans`](https://wwaibio.com/zh-Hans) (简体中文) — 860 indexed URLs in `sitemap.xml`.
+   - **Android**: [`com.stellarx.wwai` on Google Play](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en).
+   - **iOS**: [`Wwai` (`id6800639725`) on Apple App Store](https://apps.apple.com/us/app/wwai/id6800639725).
+   - **Official MCP Registry**: `com.wwaibio/microscope` (Ed25519 DNS-verified on `wwaibio.com`).
+
+## Related Documents
+
+- [NGSS Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
+- [English Specimen Atlas (212 Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Guides)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)

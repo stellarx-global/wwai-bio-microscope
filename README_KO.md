@@ -1,0 +1,95 @@
+<div align="center">
+
+# Wwai Bio Microscope: 212개 실제 광학 현미경 슬라이드 & AI MCP 서버
+
+**[ 공식 웹사이트 ](https://wwaibio.com/)** · **[ 표본 도감 ](https://wwaibio.com/specimens)** · **[ 생물 Q&A ](https://wwaibio.com/qa)** · **[ Android 앱 ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko)** · **[ iOS 앱 ](https://apps.apple.com/kr/app/wwai/id6800639725)** · **[ 아키텍처 ](ARCHITECTURE.md)** · **[ 보안 ](SECURITY.md)**
+
+[English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
+
+</div>
+
+---
+
+**Wwai Bio Microscope**는 교정된 마이크로미터(`µm`) 스케일 바와 NGSS 교육과정 매핑이 포함된 **212개 실제 광학 현미경 슬라이드**와 **212개 관찰 가이드**를 웹, 모바일 앱, AI 에이전트(ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`)에 제공합니다.
+
+![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
+
+## 크로스 플랫폼 생태계 (Web · Android · iOS · AI)
+
+검증된 실제 표본 데이터베이스를 웹, 앱, AI 환경에서 함께 활용하세요:
+
+| 플랫폼 | 링크 | 추천 용도 |
+| :--- | :--- | :--- |
+| **웹 디지털 현미경** | [wwaibio.com](https://wwaibio.com/) | 브라우저 고배율 확대, 스케일 바 측정 및 Q&A 가이드 |
+| **Android 앱 (Google Play)** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko) | 모바일 생물 실험 탐색 및 학습 복습 |
+| **iOS 앱 (App Store)** | [App Store · `id6800639725`](https://apps.apple.com/kr/app/wwai/id6800639725) | iPhone / iPad 전용 광학 슬라이드 뷰어 |
+| **원격 MCP 서버** | `https://mcp.wwaibio.com/mcp` | 로그인 불필요 읽기 전용 (`com.wwaibio/microscope`) |
+
+![NGSS MS-LS1-2 search results returned live by mcp.wwaibio.com/mcp](./assets/showcase-1-ngss-search.png)
+
+## 1단계 AI 에이전트 연결
+
+| Surface | Setup |
+| :--- | :--- |
+| **Remote MCP Endpoint** | `https://mcp.wwaibio.com/mcp` *(Streamable HTTP · Auth: `None`)* |
+| **Official MCP Registry / VS Code `@mcp`** | `com.wwaibio/microscope` |
+| **ChatGPT Plugin Directory** | Add remote MCP `https://mcp.wwaibio.com/mcp` *(Auth: `None`)* |
+| **Claude Connectors** | Add custom connector `https://mcp.wwaibio.com/mcp` *(Auth: `None`)* |
+| **Gemini CLI** | `gemini extensions install https://github.com/stellarx-global/wwai-bio-microscope` |
+| **Google Antigravity** | `agy plugin install wwai-bio-microscope@antigravity-plugins-partners` |
+
+```json
+{
+  "mcpServers": {
+    "wwai-bio": {
+      "type": "streamable-http",
+      "url": "https://mcp.wwaibio.com/mcp"
+    }
+  }
+}
+```
+
+## MCP 도구 (읽기 전용)
+
+| Tool | Read-Only | Description |
+| :--- | :---: | :--- |
+| `search_microscope_slides` | Yes | Search by keyword, scientific name, category, or NGSS code (`MS-LS1-1` .. `HS-LS3-1`). |
+| `inspect_microscope_slide` | Yes | Retrieve calibrated magnification metadata, micron scale bar data, and interactive viewer widget where available. |
+| `get_biology_observation_guide` | Yes | Fetch structured classroom observation walkthroughs linked to real specimens on `wwaibio.com`. |
+
+## 대표 슬라이드 및 관찰 가이드
+
+| Specimen | Scientific Name / Type | Magnifications | Direct Page |
+| :--- | :--- | :--- | :--- |
+| **Onion epidermal cells** | *Allium cepa* | 40x, 100x, 400x | [https://wwaibio.com/specimens/onion-epidermis](https://wwaibio.com/specimens/onion-epidermis) |
+| **Euglena** | *Euglena gracilis* | 40x, 100x | [https://wwaibio.com/specimens/euglena-gracilis](https://wwaibio.com/specimens/euglena-gracilis) |
+| **Human cheek epithelial cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/human-cheek-epithelial-cells](https://wwaibio.com/specimens/human-cheek-epithelial-cells) |
+| **Nerve cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/nerve-cells](https://wwaibio.com/specimens/nerve-cells) |
+| **Lower epidermis of a broad bean leaf** | *Vicia faba* | 40x, 100x | [https://wwaibio.com/specimens/broad-bean-lower-epidermis](https://wwaibio.com/specimens/broad-bean-lower-epidermis) |
+| **Planarian (free-living flatworm)** | *Dugesia japonica* | 40x, 100x | [https://wwaibio.com/specimens/planarian](https://wwaibio.com/specimens/planarian) |
+
+## 전체 표본 및 가이드 색인 (검증된 848개 페이지)
+
+- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
+- [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale)
+
+## 예시 프롬프트 및 데모 영상
+
+1. `Find real microscope slides I can use for NGSS standard MS-LS1-2.`
+2. `Inspect the onion-epidermis microscope slide at 100x.`
+3. `Inspect the planarian microscope slide.`
+4. `Get the biology observation guide about why onion skin looks clear.`
+
+- **1080p 데모 영상 보기 / 다운로드**: [wwai-bio-microscope-demo.mp4](https://github.com/stellarx-global/wwai-bio-microscope/releases/download/v1.0.0/wwai-bio-microscope-demo.mp4)
+
+## 게시자 및 지원
+
+- **Publisher**: **STELLARX GLOBAL PRIVATE LIMITED** (Singapore UEN `202548605M`)
+- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [中文版](https://wwaibio.com/zh-Hans)
+- **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko) · [App Store (`id6800639725`)](https://apps.apple.com/kr/app/wwai/id6800639725)
+- **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
+- **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
