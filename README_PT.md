@@ -2,6 +2,8 @@
 
 # Wwai Bio Microscope: 212 Lâminas Ópticas Reais e Servidor MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9)
+
 **[ Site Oficial ](https://wwaibio.com/)** · **[ Lâminas ](https://wwaibio.com/specimens)** · **[ Perguntas ](https://wwaibio.com/qa)** · **[ App Android ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=pt-BR)** · **[ App iOS ](https://apps.apple.com/br/app/wwai/id6800639725)** · **[ Arquitetura ](ARCHITECTURE.md)** · **[ Segurança ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)

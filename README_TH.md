@@ -2,6 +2,8 @@
 
 # Wwai Bio Microscope: สไลด์กล้องจุลทรรศน์จริง 212 รายการ และเซิร์ฟเวอร์ MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9)
+
 **[ เว็บไซต์ทางการ ](https://wwaibio.com/)** · **[ คลังสไลด์ ](https://wwaibio.com/specimens)** · **[ ถาม-ตอบชีววิทยา ](https://wwaibio.com/qa)** · **[ แอป Android ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=th)** · **[ แอป iOS ](https://apps.apple.com/th/app/wwai/id6800639725)** · **[ สถาปัตยกรรม ](ARCHITECTURE.md)** · **[ ความปลอดภัย ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)

@@ -2,6 +2,8 @@
 
 # Wwai Bio Microscope: 212 Tiêu Bản Quang Học Thật & Máy Chủ MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9)
+
 **[ Trang chủ ](https://wwaibio.com/)** · **[ Mẫu vật ](https://wwaibio.com/specimens)** · **[ Hỏi đáp ](https://wwaibio.com/qa)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=vi)** · **[ iOS App ](https://apps.apple.com/vn/app/wwai/id6800639725)** · **[ Kiến trúc ](ARCHITECTURE.md)** · **[ Bảo mật ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
