@@ -2,6 +2,8 @@
 
 # Wwai Bio Microscope：212 枚の実測光学顕微鏡スライド & AI MCP サーバー
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stellarx-global-wwai-bio-microscope-78c5e6b9)
+
 **[ 公式サイト ](https://wwaibio.com/)** · **[ 標本カタログ ](https://wwaibio.com/specimens)** · **[ 生物 Q&A ](https://wwaibio.com/qa)** · **[ Android アプリ ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ja)** · **[ iOS アプリ ](https://apps.apple.com/jp/app/wwai/id6800639725)** · **[ アーキテクチャ ](ARCHITECTURE.md)** · **[ セキュリティ ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
