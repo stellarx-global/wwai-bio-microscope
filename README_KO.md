@@ -2,7 +2,7 @@
 
 # Wwai Bio Microscope: 212개 실제 광학 현미경 슬라이드 & AI MCP 서버
 
-**[ 공식 웹사이트 ](https://wwaibio.com/)** · **[ 표본 도감 ](https://wwaibio.com/specimens)** · **[ 생물 Q&A ](https://wwaibio.com/qa)** · **[ Android 앱 ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko)** · **[ iOS 앱 ](https://apps.apple.com/kr/app/wwai/id6800639725)** · **[ 아키텍처 ](ARCHITECTURE.md)** · **[ 보안 ](SECURITY.md)**
+**[ 공식 웹사이트 ](https://wwaibio.com/?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ 표본 도감 ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ 생물 Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ Android 앱 ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko)** · **[ iOS 앱 ](https://apps.apple.com/kr/app/wwai/id6800639725)** · **[ 아키텍처 ](ARCHITECTURE.md)** · **[ 보안 ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
 
@@ -20,7 +20,7 @@
 
 | 플랫폼 | 링크 | 추천 용도 |
 | :--- | :--- | :--- |
-| **웹 디지털 현미경** | [wwaibio.com](https://wwaibio.com/) | 브라우저 고배율 확대, 스케일 바 측정 및 Q&A 가이드 |
+| **웹 디지털 현미경** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) | 브라우저 고배율 확대, 스케일 바 측정 및 Q&A 가이드 |
 | **Android 앱 (Google Play)** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko) | 모바일 생물 실험 탐색 및 학습 복습 |
 | **iOS 앱 (App Store)** | [App Store · `id6800639725`](https://apps.apple.com/kr/app/wwai/id6800639725) | iPhone / iPad 전용 광학 슬라이드 뷰어 |
 | **원격 MCP 서버** | `https://mcp.wwaibio.com/mcp` | 로그인 불필요 읽기 전용 (`com.wwaibio/microscope`) |
@@ -61,12 +61,12 @@
 
 | Specimen | Scientific Name / Type | Magnifications | Direct Page |
 | :--- | :--- | :--- | :--- |
-| **Onion epidermal cells** | *Allium cepa* | 40x, 100x, 400x | [https://wwaibio.com/specimens/onion-epidermis](https://wwaibio.com/specimens/onion-epidermis) |
-| **Euglena** | *Euglena gracilis* | 40x, 100x | [https://wwaibio.com/specimens/euglena-gracilis](https://wwaibio.com/specimens/euglena-gracilis) |
-| **Human cheek epithelial cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/human-cheek-epithelial-cells](https://wwaibio.com/specimens/human-cheek-epithelial-cells) |
-| **Nerve cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/nerve-cells](https://wwaibio.com/specimens/nerve-cells) |
-| **Lower epidermis of a broad bean leaf** | *Vicia faba* | 40x, 100x | [https://wwaibio.com/specimens/broad-bean-lower-epidermis](https://wwaibio.com/specimens/broad-bean-lower-epidermis) |
-| **Planarian (free-living flatworm)** | *Dugesia japonica* | 40x, 100x | [https://wwaibio.com/specimens/planarian](https://wwaibio.com/specimens/planarian) |
+| **Onion epidermal cells** | *Allium cepa* | 40x, 100x, 400x | [https://wwaibio.com/specimens/onion-epidermis](https://wwaibio.com/specimens/onion-epidermis?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
+| **Euglena** | *Euglena gracilis* | 40x, 100x | [https://wwaibio.com/specimens/euglena-gracilis](https://wwaibio.com/specimens/euglena-gracilis?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
+| **Human cheek epithelial cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/human-cheek-epithelial-cells](https://wwaibio.com/specimens/human-cheek-epithelial-cells?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
+| **Nerve cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/nerve-cells](https://wwaibio.com/specimens/nerve-cells?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
+| **Lower epidermis of a broad bean leaf** | *Vicia faba* | 40x, 100x | [https://wwaibio.com/specimens/broad-bean-lower-epidermis](https://wwaibio.com/specimens/broad-bean-lower-epidermis?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
+| **Planarian (free-living flatworm)** | *Dugesia japonica* | 40x, 100x | [https://wwaibio.com/specimens/planarian](https://wwaibio.com/specimens/planarian?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) |
 
 ## 전체 표본 및 가이드 색인 (검증된 848개 페이지)
 
@@ -75,7 +75,7 @@
 - [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
 - [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
-- [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale)
+- [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)
 
 ## 예시 프롬프트 및 데모 영상
 
@@ -89,7 +89,7 @@
 ## 게시자 및 지원
 
 - **Publisher**: **STELLARX GLOBAL PRIVATE LIMITED** (Singapore UEN `202548605M`)
-- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [中文版](https://wwaibio.com/zh-Hans)
+- **Web**: [https://wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo) · [中文版](https://wwaibio.com/zh-Hans?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)
 - **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko) · [App Store (`id6800639725`)](https://apps.apple.com/kr/app/wwai/id6800639725)
 - **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
 - **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
