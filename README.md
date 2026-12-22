@@ -2,7 +2,7 @@
 
 # Wwai Bio Microscope: Real Optical Biology Slides & AI MCP Server
 
-**[ Official Website ](https://wwaibio.com/)** · **[ Specimen Collection ](https://wwaibio.com/specimens)** · **[ Biology Q&A ](https://wwaibio.com/qa)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en)** · **[ iOS App ](https://apps.apple.com/us/app/wwai/id6800639725)** · **[ Architecture ](ARCHITECTURE.md)** · **[ Security ](SECURITY.md)**
+**[ Official Website ](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Specimen Collection ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Biology Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en)** · **[ iOS App ](https://apps.apple.com/us/app/wwai/id6800639725)** · **[ Architecture ](ARCHITECTURE.md)** · **[ Security ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
 
@@ -22,7 +22,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 | Platform | Access Link | Best For |
 | :--- | :--- | :--- |
-| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/) | Gigapixel browser pan/zoom, calibrated scale bars & 212 Q&A guides |
+| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) | Gigapixel browser pan/zoom, calibrated scale bars & 212 Q&A guides |
 | **Android App (Google Play)** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en) | Mobile biology lab exploration, touch zoom & classroom review |
 | **iOS App (App Store)** | [App Store · `id6800639725`](https://apps.apple.com/us/app/wwai/id6800639725) | iPhone & iPad microscopy companion with crisp optical slide viewing |
 | **Remote MCP Server** | `https://mcp.wwaibio.com/mcp` | Public read-only Streamable HTTP (`com.wwaibio/microscope`) |
@@ -63,12 +63,12 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 | Specimen | Scientific Name / Type | Magnifications | Direct Page |
 | :--- | :--- | :--- | :--- |
-| **Onion epidermal cells** | *Allium cepa* | 40x, 100x, 400x | [https://wwaibio.com/specimens/onion-epidermis](https://wwaibio.com/specimens/onion-epidermis) |
-| **Euglena** | *Euglena gracilis* | 40x, 100x | [https://wwaibio.com/specimens/euglena-gracilis](https://wwaibio.com/specimens/euglena-gracilis) |
-| **Human cheek epithelial cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/human-cheek-epithelial-cells](https://wwaibio.com/specimens/human-cheek-epithelial-cells) |
-| **Nerve cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/nerve-cells](https://wwaibio.com/specimens/nerve-cells) |
-| **Lower epidermis of a broad bean leaf** | *Vicia faba* | 40x, 100x | [https://wwaibio.com/specimens/broad-bean-lower-epidermis](https://wwaibio.com/specimens/broad-bean-lower-epidermis) |
-| **Planarian (free-living flatworm)** | *Dugesia japonica* | 40x, 100x | [https://wwaibio.com/specimens/planarian](https://wwaibio.com/specimens/planarian) |
+| **Onion epidermal cells** | *Allium cepa* | 40x, 100x, 400x | [https://wwaibio.com/specimens/onion-epidermis](https://wwaibio.com/specimens/onion-epidermis?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
+| **Euglena** | *Euglena gracilis* | 40x, 100x | [https://wwaibio.com/specimens/euglena-gracilis](https://wwaibio.com/specimens/euglena-gracilis?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
+| **Human cheek epithelial cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/human-cheek-epithelial-cells](https://wwaibio.com/specimens/human-cheek-epithelial-cells?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
+| **Nerve cells** | *histology* | 40x, 100x | [https://wwaibio.com/specimens/nerve-cells](https://wwaibio.com/specimens/nerve-cells?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
+| **Lower epidermis of a broad bean leaf** | *Vicia faba* | 40x, 100x | [https://wwaibio.com/specimens/broad-bean-lower-epidermis](https://wwaibio.com/specimens/broad-bean-lower-epidermis?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
+| **Planarian (free-living flatworm)** | *Dugesia japonica* | 40x, 100x | [https://wwaibio.com/specimens/planarian](https://wwaibio.com/specimens/planarian?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) |
 
 ## Complete Real-Data Specimen & Guide Atlas (848 Verified Pages)
 
@@ -79,7 +79,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 - [繁體中文標本全表（212 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
 - [繁體中文觀察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
-- [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale)
+- [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)
 - [Official Web MCP Guide](https://wwaibio.com/mcp)
 - [Machine-Readable Site Index (`llms.txt`)](https://wwaibio.com/llms.txt)
 
@@ -95,7 +95,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 ## Publisher & Support
 
 - **Publisher**: **STELLARX GLOBAL PRIVATE LIMITED** (Singapore UEN `202548605M`)
-- **Web**: [https://wwaibio.com](https://wwaibio.com/) · [简体中文](https://wwaibio.com/zh-Hans) · [繁體中文](https://wwaibio.com/zh-Hant)
+- **Web**: [https://wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) · [简体中文](https://wwaibio.com/zh-Hans?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) · [繁體中文](https://wwaibio.com/zh-Hant?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)
 - **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en) · [App Store (`id6800639725`)](https://apps.apple.com/us/app/wwai/id6800639725)
 - **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
 - **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
