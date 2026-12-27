@@ -12,7 +12,7 @@
 
 ---
 
-**Wwai Bio Microscope** brings **212 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **212 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
+**Wwai Bio Microscope** brings **220 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **220 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -22,7 +22,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 | Platform | Access Link | Best For |
 | :--- | :--- | :--- |
-| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) | Gigapixel browser pan/zoom, calibrated scale bars & 212 Q&A guides |
+| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) | Gigapixel browser pan/zoom, calibrated scale bars & 220 Q&A guides |
 | **Android App (Google Play)** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en) | Mobile biology lab exploration, touch zoom & classroom review |
 | **iOS App (App Store)** | [App Store · `id6800639725`](https://apps.apple.com/us/app/wwai/id6800639725) | iPhone & iPad microscopy companion with crisp optical slide viewing |
 | **Remote MCP Server** | `https://mcp.wwaibio.com/mcp` | Public read-only Streamable HTTP (`com.wwaibio/microscope`) |
@@ -72,12 +72,12 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 ## Complete Real-Data Specimen & Guide Atlas (848 Verified Pages)
 
-- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
-- [繁體中文標本全表（212 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
-- [繁體中文觀察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
+- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [繁體中文標本全表（220 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
+- [繁體中文觀察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)
 - [Official Web MCP Guide](https://wwaibio.com/mcp)

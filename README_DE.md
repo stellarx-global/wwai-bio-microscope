@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope: 212 echte optische Mikroskoppräparate & AI-MCP-Server
+# Wwai Bio Microscope: 220 echte optische Mikroskoppräparate & AI-MCP-Server
 
 **[ Offizielle Website ](https://wwaibio.com/?utm_source=github&utm_medium=readme_de&utm_campaign=mcp_repo)** · **[ Präparate ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_de&utm_campaign=mcp_repo)** · **[ Biologie-Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_de&utm_campaign=mcp_repo)** · **[ Android-App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=de)** · **[ iOS-App ](https://apps.apple.com/de/app/wwai/id6800639725)** · **[ Architektur ](ARCHITECTURE.md)** · **[ Sicherheit ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** bringt **212 reale optische Biologie-Präparate** mit kalibrierten Mikrometer-Maßstäben (`µm`), NGSS-Lehrplanzuordnung und **212 Beobachtungsleitfäden** direkt in Browser, mobile Apps und KI-Agenten (ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`).
+**Wwai Bio Microscope** bringt **220 reale optische Biologie-Präparate** mit kalibrierten Mikrometer-Maßstäben (`µm`), NGSS-Lehrplanzuordnung und **220 Beobachtungsleitfäden** direkt in Browser, mobile Apps und KI-Agenten (ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`).
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@ Nutzen Sie denselben verifizierten Präparatekatalog nahtlos auf allen Geräten:
 
 ## Vollständiger Präparate- & Leitfaden-Atlas (848 verifizierte Seiten)
 
-- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_de&utm_campaign=mcp_repo)
 

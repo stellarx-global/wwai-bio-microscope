@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope: 212개 실제 광학 현미경 슬라이드 & AI MCP 서버
+# Wwai Bio Microscope: 220개 실제 광학 현미경 슬라이드 & AI MCP 서버
 
 **[ 공식 웹사이트 ](https://wwaibio.com/?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ 표본 도감 ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ 생물 Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)** · **[ Android 앱 ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ko)** · **[ iOS 앱 ](https://apps.apple.com/kr/app/wwai/id6800639725)** · **[ 아키텍처 ](ARCHITECTURE.md)** · **[ 보안 ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope**는 교정된 마이크로미터(`µm`) 스케일 바와 NGSS 교육과정 매핑이 포함된 **212개 실제 광학 현미경 슬라이드**와 **212개 관찰 가이드**를 웹, 모바일 앱, AI 에이전트(ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`)에 제공합니다.
+**Wwai Bio Microscope**는 교정된 마이크로미터(`µm`) 스케일 바와 NGSS 교육과정 매핑이 포함된 **220개 실제 광학 현미경 슬라이드**와 **220개 관찰 가이드**를 웹, 모바일 앱, AI 에이전트(ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`)에 제공합니다.
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@
 
 ## 전체 표본 및 가이드 색인 (검증된 848개 페이지)
 
-- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_ko&utm_campaign=mcp_repo)
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope: สไลด์กล้องจุลทรรศน์จริง 212 รายการ และเซิร์ฟเวอร์ MCP
+# Wwai Bio Microscope: สไลด์กล้องจุลทรรศน์จริง 220 รายการ และเซิร์ฟเวอร์ MCP
 
 **[ เว็บไซต์ทางการ ](https://wwaibio.com/?utm_source=github&utm_medium=readme_th&utm_campaign=mcp_repo)** · **[ คลังสไลด์ ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_th&utm_campaign=mcp_repo)** · **[ ถาม-ตอบชีววิทยา ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_th&utm_campaign=mcp_repo)** · **[ แอป Android ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=th)** · **[ แอป iOS ](https://apps.apple.com/th/app/wwai/id6800639725)** · **[ สถาปัตยกรรม ](ARCHITECTURE.md)** · **[ ความปลอดภัย ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** รวบรวม **สไลด์ชีววิทยาแบบออปติคัลจริง 212 รายการ** พร้อมสเกลไมครอน (`µm`) มาตรฐาน NGSS และ **คู่มือการสังเกต 212 บทความ** สำหรับเว็บ แอปมือถือ และ AI เอเจนต์ (ChatGPT, Claude, Google Antigravity, Gemini CLI และ VS Code `@mcp`)
+**Wwai Bio Microscope** รวบรวม **สไลด์ชีววิทยาแบบออปติคัลจริง 220 รายการ** พร้อมสเกลไมครอน (`µm`) มาตรฐาน NGSS และ **คู่มือการสังเกต 220 บทความ** สำหรับเว็บ แอปมือถือ และ AI เอเจนต์ (ChatGPT, Claude, Google Antigravity, Gemini CLI และ VS Code `@mcp`)
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@
 
 ## ดัชนีสไลด์และคู่มือครบชุด (848 หน้าที่ตรวจสอบแล้ว)
 
-- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_th&utm_campaign=mcp_repo)
 

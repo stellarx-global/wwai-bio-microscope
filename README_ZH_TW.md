@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope：212 張真實光學顯微玻片與 AI 生物連接器
+# Wwai Bio Microscope：220 張真實光學顯微玻片與 AI 生物連接器
 
 **[ 官方網站 ](https://wwaibio.com/zh-Hant?utm_source=github&utm_medium=readme_zh_hant&utm_campaign=mcp_repo)** · **[ 線上標本庫 ](https://wwaibio.com/zh-Hant/specimens?utm_source=github&utm_medium=readme_zh_hant&utm_campaign=mcp_repo)** · **[ 生物科普問答 ](https://wwaibio.com/zh-Hant/qa?utm_source=github&utm_medium=readme_zh_hant&utm_campaign=mcp_repo)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-TW)** · **[ iOS App ](https://apps.apple.com/tw/app/wwai/id6800639725)** · **[ 系統架構 ](ARCHITECTURE.md)** · **[ 安全與隱私 ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** 提供 **212 張真實光學數位顯微玻片**、校準微米（`µm`）比例尺、NGSS 課綱對照與 **212 篇觀察指南**，支援網頁版、Android / iOS 行動應用程式與 AI 助手（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）。
+**Wwai Bio Microscope** 提供 **220 張真實光學數位顯微玻片**、校準微米（`µm`）比例尺、NGSS 課綱對照與 **220 篇觀察指南**，支援網頁版、Android / iOS 行動應用程式與 AI 助手（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）。
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@
 
 ## 完整標本與觀察指南索引（848 個已驗證頁面）
 
-- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
-- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
+- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
+- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_zh_hant&utm_campaign=mcp_repo)
 
