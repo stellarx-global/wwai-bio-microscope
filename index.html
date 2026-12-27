@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wwai Bio Microscope Docs: Calibration, NGSS &amp; MCP Spec</title>
+  <meta name="description" content="Optical calibration formulas, NGSS life science slide mapping, and stateless Streamable HTTP MCP integration reference for Wwai Bio.">
+  <link rel="canonical" href="https://stellarx-global.github.io/wwai-bio-microscope/">
+  <meta property="og:title" content="Wwai Bio Microscope Docs: Calibration, NGSS &amp; MCP Spec">
+  <meta property="og:description" content="Reference guide for 212 real optical biology microscope slides, micron scale calibration, NGSS standards, and the read-only MCP endpoint.">
+  <meta property="og:url" content="https://stellarx-global.github.io/wwai-bio-microscope/">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Wwai Bio Microscope: Optical Calibration, NGSS & MCP Docs",
+  "description": "Technical documentation for Wwai Bio real optical microscopy calibration, NGSS life science specimen mapping, and the public read-only Streamable HTTP MCP endpoint.",
+  "author": {
+    "@type": "Organization",
+    "name": "STELLARX GLOBAL PRIVATE LIMITED",
+    "url": "https://wwaibio.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wwai Bio",
+    "url": "https://wwaibio.com/"
+  },
+  "mainEntityOfPage": "https://stellarx-global.github.io/wwai-bio-microscope/",
+  "about": [
+    "Optical Microscopy",
+    "NGSS Biology",
+    "Model Context Protocol"
+  ]
+}
+  </script>
+  <style>
+    :root { --bg: #f8faf9; --card: #ffffff; --ink: #12211b; --muted: #4b6158; --accent: #14804a; --border: #dce5df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1.25rem 1rem; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+    nav a { margin-right: 1.1rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 2rem 0 3rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.75rem; margin: 0.4rem 0 0.5rem; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin: 0 0 0.75rem; color: #0f5f37; }
+    p.lead { color: var(--muted); margin: 0 0 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.65rem 0.5rem; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    pre { background: #102019; color: #e8f5ee; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef4f0; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    pre code { background: none; padding: 0; color: inherit; }
+    a { color: var(--accent); }
+    .formula { background: #f1f7f3; border-left: 4px solid var(--accent); padding: 0.75rem 1rem; border-radius: 4px; margin: 0.75rem 0; font-family: ui-monospace, monospace; font-size: 0.92rem; }
+    footer { color: var(--muted); font-size: 0.88rem; padding-bottom: 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Primary documentation links">
+        <a href="https://wwaibio.com/">Wwai Bio Home</a>
+        <a href="https://wwaibio.com/specimens">Specimen Library</a>
+        <a href="https://wwaibio.com/qa">Observation Guides</a>
+        <a href="https://wwaibio.com/compare">Comparisons</a>
+        <a href="https://wwaibio.com/mcp">MCP Setup</a>
+        <a href="https://wwaibio.com/zh-Hant">繁體中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <h1>Wwai Bio Microscope: Optical Calibration, NGSS &amp; MCP Spec</h1>
+      <p class="lead">Technical reference for the browser-based virtual compound microscope built from 212 photographed biological slides (no Flash required, no AI-generated specimen images).</p>
+      <p>Maintained by <strong>STELLARX GLOBAL PRIVATE LIMITED</strong> (Singapore, UEN 202548605M). Source manifests, multilingual READMEs, and release artifacts live in the <a href="https://github.com/stellarx-global/wwai-bio-microscope">wwai-bio-microscope GitHub repository</a>.</p>
+    </section>
+
+    <section>
+      <h2>1. Optical Scale Calibration &amp; Tiled Viewport Model</h2>
+      <p>Each photographed objective layer (<code>40x</code>, <code>100x</code>, and where physically captured <code>400x</code>) stores exact pixel dimensions and physical calibration metadata derived from a stage micrometer. Tile layers never fabricate magnifications beyond what was optically captured.</p>
+      <div class="formula">microns_per_pixel (µm/px) = 1 / px_per_um<br>physical_length (µm) = pixel_distance × (1 / px_per_um)</div>
+      <p>When a microscope tile manifest exposes <code>calibration_um_per_px</code> for a given objective layer, measured pixel distances between two coordinates <code>(x1, y1)</code> and <code>(x2, y2)</code> convert directly to calibrated specimen measurements using Euclidean distance multiplied by <code>µm/px</code>.</p>
+    </section>
+
+    <section>
+      <h2>2. NGSS Life Science Curriculum Mapping (Open Specimens)</h2>
+      <p>Below is a curated subset of real optical specimens aligned to U.S. Next Generation Science Standards (NGSS) middle- and high-school life science labs. All linked specimens open directly in a standard desktop or mobile browser without plugins.</p>
+      <table>
+        <thead>
+          <tr><th>Specimen Slide</th><th>NGSS Standard</th><th>Objective Layers</th><th>Classroom Focus</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><a href="https://wwaibio.com/specimens/onion-epidermis">Onion epidermal cells</a> <em>(Allium cepa)</em></td><td><code>MS-LS1-1, MS-LS1-2</code></td><td>40x, 100x, 400x</td><td>Cell wall, rectangular epidermal cells, stained nuclei</td></tr>
+        <tr><td><a href="https://wwaibio.com/specimens/human-cheek-epithelial-cells">Human cheek epithelial cells</a></td><td><code>MS-LS1-1, MS-LS1-2</code></td><td>40x, 100x</td><td>Animal epithelial cell membrane, cytoplasm, central nucleus</td></tr>
+        <tr><td><a href="https://wwaibio.com/specimens/onion-root-tip-longitudinal-mitosis">Onion root tip in longitudinal section (mitosis)</a> <em>(Allium cepa)</em></td><td><code>MS-LS1-2, HS-LS1-4</code></td><td>40x, 100x, 400x</td><td>Mitotic phases in meristem tissue across 40x to 400x</td></tr>
+        <tr><td><a href="https://wwaibio.com/specimens/euglena-gracilis">Euglena</a> <em>(Euglena gracilis)</em></td><td><code>MS-LS1-1, MS-LS1-2</code></td><td>40x, 100x</td><td>Single-celled protist motility, chloroplasts, stigma</td></tr>
+        <tr><td><a href="https://wwaibio.com/specimens/hibiscus-pollen">Hibiscus pollen</a></td><td><code>MS-LS1-4, HS-LS1-4</code></td><td>40x, 100x</td><td>Spiny exine surface morphology, plant reproduction</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Stateless Read-Only Remote MCP Endpoint</h2>
+      <p>The public MCP server (Official MCP Registry ID: <code>com.wwaibio/microscope</code>) runs stateless JSON-RPC 2.0 over Streamable HTTP at <code>https://mcp.wwaibio.com/mcp</code> with no sign-in required. It exposes three read-only tools: <code>search_microscope_slides</code>, <code>inspect_microscope_slide</code>, and <code>get_biology_observation_guide</code>.</p>
+      <pre><code>curl -sS -X POST https://mcp.wwaibio.com/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_microscope_slides",
+      "arguments": { "ngss_code": "MS-LS1-2", "limit": 3 }
+    }
+  }'</code></pre>
+      <p>Complete client installation guides for Claude, Cursor, VS Code, and ChatGPT are maintained on the <a href="https://wwaibio.com/mcp">Wwai Bio MCP Setup page</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Documentation for <a href="https://wwaibio.com/">Wwai Bio</a> · Real optical biology microscopy for students, educators, and AI assistants.</p>
+  </footer>
+</body>
+</html>
