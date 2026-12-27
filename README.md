@@ -2,7 +2,7 @@
 
 # Wwai Bio Microscope: Real Optical Biology Slides & AI MCP Server
 
-**[ Official Website ](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Specimen Collection ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Biology Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en)** · **[ iOS App ](https://apps.apple.com/us/app/wwai/id6800639725)** · **[ Architecture ](ARCHITECTURE.md)** · **[ Security ](SECURITY.md)**
+**[ Technical & NGSS Docs ](https://stellarx-global.github.io/wwai-bio-microscope/)** · **[ Official Website ](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Specimen Collection ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Biology Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en)** · **[ iOS App ](https://apps.apple.com/us/app/wwai/id6800639725)** · **[ Architecture ](ARCHITECTURE.md)** · **[ Security ](SECURITY.md)**
 
 [English](README.md) | [简体中文](README_ZH.md) | [繁體中文](README_ZH_TW.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Deutsch](README_DE.md) | [Español](README_ES.md) | [Português](README_PT.md) | [Tiếng Việt](README_VI.md) | [Bahasa Indonesia](README_ID.md) | [ภาษาไทย](README_TH.md)
 
