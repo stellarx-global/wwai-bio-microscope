@@ -107,3 +107,37 @@ Consumer microscope listings claiming “40,000×–100,000×” optical power v
 - [Optical Specs & About (English)](https://wwaibio.com/about) · [Understanding Scale Guide](https://wwaibio.com/guides/scale)
 - [300 Microscope & Slide Kit Comparisons](https://wwaibio.com/compare) (212+ published real slides, 30 core slides free without sign-in)
 - [GitHub Pages Technical Docs](https://stellarx-global.github.io/wwai-bio-microscope/)
+
+## Glama Online Inspector & Local `stdio` Installation (`npx` / Docker)
+
+You can inspect and test this server directly on its [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.wwaibio/microscope):
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+### Run locally over `stdio` (Node.js 18+, zero dependencies)
+
+```bash
+npx -y github:stellarx-global/wwai-bio-microscope
+```
+
+Or add to Claude Desktop / Cursor / Windsurf MCP config:
+
+```json
+{
+  "mcpServers": {
+    "wwai-bio-microscope": {
+      "command": "npx",
+      "args": ["-y", "github:stellarx-global/wwai-bio-microscope"]
+    }
+  }
+}
+```
+
+### Run locally with Docker
+
+```bash
+docker build -t wwai-bio-mcp https://github.com/stellarx-global/wwai-bio-microscope.git
+docker run -i --rm wwai-bio-mcp
+```
+
+Both local `stdio` and Docker modes bridge transparently to the public stateless Streamable HTTP endpoint (`https://mcp.wwaibio.com/mcp`, MIT License, no API key required).
