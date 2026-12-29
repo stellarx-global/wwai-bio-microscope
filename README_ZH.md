@@ -93,3 +93,11 @@
 - **Mobile**: [Google Play (`com.stellarx.wwai`)](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-CN) · [App Store (`id6800639725`)](https://apps.apple.com/sg/app/wwai/id6800639725)
 - **Support**: [https://wwaibio.com/support](https://wwaibio.com/support) · `support@wwaibio.com`
 - **Legal**: [Privacy Policy](https://wwaibio.com/privacy) · [Terms of Service](https://wwaibio.com/terms)
+
+## 光学规格诚实说明（40×–1,000× 油镜 NA 1.25 vs. 100,000× 屏幕显示倍率）与套件对比
+
+电商标称的“4 万倍 / 10 万倍显微镜”违反可见光阿贝衍射极限（`NA 1.25` 油镜真实光学极限约 `1,000×–1,500×`）。Wwai Bio 严格区分**真实光学拍摄物镜**（`Plan 4× NA 0.25`、`Plan 10× NA 0.65`、`Plan 40× NA 0.65`、`Plan 100× OIL NA 1.25`）与**96 DPI 校准屏幕显示倍率**（`100,000×` 下 `1 µm = 100 mm`，超过光学倍率 10 倍即诚实标注 **“光学底片 + 数字放大”** 并同步换算 `µm/nm` 标尺）。
+
+- [光学规格与关于](https://wwaibio.com/zh-Hans/about) · [微米比例尺阅读指南](https://wwaibio.com/guides/scale)
+- [300 篇显微镜与玻片套装对比](https://wwaibio.com/zh-Hans/compare)（212+ 份真实染色玻片，30 份核心切片免登录免费浏览）
+- [GitHub Pages 技术文档站](https://stellarx-global.github.io/wwai-bio-microscope/)

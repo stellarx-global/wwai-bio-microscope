@@ -44,3 +44,9 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 - [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
 - [English Observation Guides (212 Guides)](docs/OBSERVATION_GUIDES_EN.md)
 - [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+
+## Optical Capture vs. Calibrated Display Magnification Reference
+
+- **Optical capture baselines**: `Plan 4× (NA 0.25 -> 40×)`, `Plan 10× (NA 0.65 -> 100×)`, `Plan 40× (NA 0.65 -> 400×)`, `Plan 100× OIL (NA 1.25 -> 1,000×, ∞ / 0.17 mm)`.
+- **Screen display zoom**: Calibrated against `REFERENCE_CSS_PITCH_UM = 25,400 / 96 ≈ 264.5833 µm / CSS px` (`displayMagnification = 264.5833 / specimen_um_per_css_px`; `1 µm = 100 mm` at `100,000×` display zoom, explicitly badged `"Optical + Digital Zoom"` beyond `capture_ratio × 10`).
+- **Live docs**: [About & Optical Specs](https://wwaibio.com/about) · [Understanding Scale](https://wwaibio.com/guides/scale) · [300 Kit & Slide Comparisons](https://wwaibio.com/compare) · [GitHub Pages Docs Hub](https://stellarx-global.github.io/wwai-bio-microscope/)
