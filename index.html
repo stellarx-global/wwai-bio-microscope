@@ -29,6 +29,7 @@
   "mainEntityOfPage": "https://stellarx-global.github.io/wwai-bio-microscope/",
   "about": [
     "Optical Microscopy",
+    "Abbe Diffraction Limit",
     "NGSS Biology",
     "Model Context Protocol"
   ]
@@ -65,6 +66,8 @@
         <a href="https://wwaibio.com/">Wwai Bio Home</a>
         <a href="https://wwaibio.com/specimens">Specimen Library</a>
         <a href="https://wwaibio.com/qa">Observation Guides</a>
+        <a href="https://wwaibio.com/about">Optical Specs</a>
+        <a href="https://wwaibio.com/guides/scale">Scale Guide</a>
         <a href="https://wwaibio.com/compare">Comparisons</a>
         <a href="https://wwaibio.com/mcp">MCP Setup</a>
         <a href="https://wwaibio.com/zh-Hant">繁體中文</a>
@@ -79,10 +82,23 @@
     </section>
 
     <section>
-      <h2>1. Optical Scale Calibration &amp; Tiled Viewport Model</h2>
-      <p>Each photographed objective layer (<code>40x</code>, <code>100x</code>, and where physically captured <code>400x</code>) stores exact pixel dimensions and physical calibration metadata derived from a stage micrometer. Tile layers never fabricate magnifications beyond what was optically captured.</p>
-      <div class="formula">microns_per_pixel (µm/px) = 1 / px_per_um<br>physical_length (µm) = pixel_distance × (1 / px_per_um)</div>
-      <p>When a microscope tile manifest exposes <code>calibration_um_per_px</code> for a given objective layer, measured pixel distances between two coordinates <code>(x1, y1)</code> and <code>(x2, y2)</code> convert directly to calibrated specimen measurements using Euclidean distance multiplied by <code>µm/px</code>.</p>
+      <h2>1. Reference Optical Capture Lenses (40×–1,000× Oil) vs. Calibrated 100,000× Display Zoom</h2>
+      <p>Consumer microscope listings frequently advertise “40,000×” or “100,000×” magnification by stacking high-power eyepieces, plastic Barlow tubes, and uncalibrated digital upscaling. Under visible light (<code>&lambda; &approx; 550 nm</code>), the Abbe diffraction limit (<code>d = &lambda; / (2 &times; NA)</code>) caps optical lateral resolution near <code>200–220 nm</code> even with oil immersion, putting the true useful optical ceiling around <code>1,000×–1,500×</code>.</p>
+      <p>Wwai Bio separates physical optical capture from calibrated screen display magnification. Each real stained glass slide is imaged across reference optical setups below (no AI-generated specimen imagery), and the browser viewer calculates display magnification from a <code>96 DPI</code> reference pitch (<code>25,400 &mu;m / 96 CSS px &approx; 264.5833 &mu;m/px</code>):</p>
+      <table>
+        <thead>
+          <tr><th>Total Optical</th><th>Objective Lens</th><th>Numerical Aperture</th><th>Reference Optics</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>40×</code></td><td><code>Plan 4×</code></td><td><code>NA 0.25</code></td><td><code>WF 10× / 18 mm &middot; &infin; / 0.17 mm</code></td></tr>
+          <tr><td><code>100×</code></td><td><code>Plan 10×</code></td><td><code>NA 0.65</code></td><td><code>WF 10× / 18 mm &middot; &infin; / 0.17 mm</code></td></tr>
+          <tr><td><code>400×</code></td><td><code>Plan 40×</code></td><td><code>NA 0.65</code></td><td><code>WF 10× / 18 mm &middot; &infin; / 0.17 mm</code></td></tr>
+          <tr><td><code>1,000×</code></td><td><code>Plan 100× OIL</code></td><td><code>NA 1.25</code></td><td><code>Oil immersion &middot; &infin; / 0.17 mm</code></td></tr>
+        </tbody>
+      </table>
+      <div class="formula">microns_per_pixel (&mu;m/px) = 1 / px_per_um<br>display_magnification = (25,400 / 96) / specimen_um_per_css_px<br>At 100,000× display zoom: 1 &mu;m on the glass slide = 100 mm (~378 CSS px) on screen</div>
+      <p>When display zoom exceeds <code>optical_capture_ratio &times; 10</code>, the interface explicitly displays an <strong>“Optical + Digital Zoom”</strong> label so learners always know when they are using calibrated digital enlargement for comfortable inspection and micron measurement rather than claiming detail past the optical diffraction limit. Sub-micron scale bars automatically switch from <code>&mu;m</code> to <code>nm</code>.</p>
+      <p>Read the full optical transparency documentation in <a href="https://wwaibio.com/about">English (Optical Specs &amp; About)</a> and <a href="https://wwaibio.com/zh-Hant/about">Traditional Chinese (光學規格與關於)</a>, or practice reading calibrated rulers in the <a href="https://wwaibio.com/guides/scale">Understanding Scale Guide</a>.</p>
     </section>
 
     <section>
@@ -103,7 +119,23 @@
     </section>
 
     <section>
-      <h2>3. Stateless Read-Only Remote MCP Endpoint</h2>
+      <h2>3. Physical Microscope &amp; Prepared Slide Kit Comparisons (300 Guides)</h2>
+      <p>Choosing between a budget student microscope, a glass slide box, and a browser-based optical slide viewer comes down to resolution honesty, zero broken glass, and curriculum fit. Explore the <a href="https://wwaibio.com/compare">Wwai Bio Comparison Hub</a> covering 300 side-by-side guides (42 microscope kits, 36 curated slide boxes, 10 specimen pairs, and 212 individual glass-slide guides):</p>
+      <table>
+        <thead>
+          <tr><th>Comparison Guide</th><th>Key Question Addressed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://wwaibio.com/compare/versus/amazon-35-dollar-1200x-toy-microscope">Budget $35 “1200×” Toy Microscopes vs. Wwai Bio</a></td><td>Plastic optics, empty magnification, and blurry alignment vs. calibrated WSI slides</td></tr>
+          <tr><td><a href="https://wwaibio.com/compare/versus/omax-40x-2000x-lab-microscope">OMAX 40×–2000× Lab Microscope vs. Wwai Bio</a></td><td>Physical oil-immersion lab hardware vs. instant multi-student browser observation</td></tr>
+          <tr><td><a href="https://wwaibio.com/compare/versus/usb-wifi-1000x-coin-microscope">USB / Wi-Fi “1000×” Coin Microscopes vs. Wwai Bio</a></td><td>Surface CMOS inspection scopes vs. transmitted-light stained biological sections</td></tr>
+          <tr><td><a href="https://wwaibio.com/compare/versus/amscope-200-piece-prepared-glass-slides">AmScope 200-Piece Prepared Glass Slide Set vs. Wwai Bio</a></td><td>Physical glass breakage and storage cost vs. 212+ calibrated digital slides (30 free)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Stateless Read-Only Remote MCP Endpoint</h2>
       <p>The public MCP server (Official MCP Registry ID: <code>com.wwaibio/microscope</code>) runs stateless JSON-RPC 2.0 over Streamable HTTP at <code>https://mcp.wwaibio.com/mcp</code> with no sign-in required. It exposes three read-only tools: <code>search_microscope_slides</code>, <code>inspect_microscope_slide</code>, and <code>get_biology_observation_guide</code>.</p>
       <pre><code>curl -sS -X POST https://mcp.wwaibio.com/mcp \
   -H "Content-Type: application/json" \
