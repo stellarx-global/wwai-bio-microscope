@@ -12,7 +12,7 @@
 
 ---
 
-**Wwai Bio Microscope** brings **212 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **212 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
+**Wwai Bio Microscope** brings **212 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **215 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -102,7 +102,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 ## Optical Honesty (40×–1,000× NA 1.25 Oil vs. 100,000× Display Zoom) & Kit Comparisons
 
-Consumer microscope listings claiming “40,000×–100,000×” optical power violate visible-light diffraction limits (`d = λ / (2 × NA) ≈ 200–212 nm` at `NA 1.25` oil, true useful optical limit `~1,000×–1,500×`). Wwai Bio separates **real optical capture objectives** (`Plan 4× NA 0.25 → 40×`, `Plan 10× NA 0.65 → 100×`, `Plan 40× NA 0.65 → 400×`, `Plan 100× OIL NA 1.25 → 1,000×`) from **calibrated 96 DPI screen display zoom** (`1 µm = 100 mm` at `100,000×`, explicitly labeled **“Optical + Digital Zoom”** beyond `capture × 10` with synchronized `µm/nm` scale bars).
+Consumer microscope listings claiming “40,000×–100,000×” optical power violate visible-light diffraction limits (`d = λ / (2 × NA) ≈ 200–220 nm` at `NA 1.25` oil, true useful optical limit `~1,000×–1,500×`). Wwai Bio separates **real optical capture objectives** (`Plan 4× NA 0.25 → 40×`, `Plan 10× NA 0.65 → 100×`, `Plan 40× NA 0.65 → 400×`, `Plan 100× OIL NA 1.25 → 1,000×`) from **calibrated 96 DPI screen display zoom** (`1 µm = 100 mm` at `100,000×`, explicitly labeled **“Optical + Digital Zoom”** beyond `capture × 10` with synchronized `µm/nm` scale bars).
 
 - [Optical Specs & About (English)](https://wwaibio.com/about) · [Understanding Scale Guide](https://wwaibio.com/guides/scale)
 - [300 Microscope & Slide Kit Comparisons](https://wwaibio.com/compare) (212+ published real slides, 30 core slides free without sign-in)
