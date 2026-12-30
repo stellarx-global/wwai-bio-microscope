@@ -108,13 +108,22 @@ Consumer microscope listings claiming “40,000×–100,000×” optical power v
 - [300 Microscope & Slide Kit Comparisons](https://wwaibio.com/compare) (212+ published real slides, 30 core slides free without sign-in)
 - [GitHub Pages Technical Docs](https://stellarx-global.github.io/wwai-bio-microscope/)
 
-## Glama Online Inspector & Local `stdio` Installation (`npx` / Docker)
+## Standalone Local `stdio` & Docker MCP Server (`v1.2.0` — Offline-Capable)
 
-You can inspect and test this server directly on its [Glama MCP connector listing](https://glama.ai/mcp/connectors/com.wwaibio/microscope):
-- browse the server's tools and check its quality score
-- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+This repository includes a complete, **self-contained Node.js 18+ MCP server implementation** (`src/catalog.mjs`, `src/server.mjs`, `bin/wwai-bio-mcp.mjs`) with zero external runtime dependencies and **zero network calls**. It parses and indexes the bundled trilingual optical dataset directly from `docs/` on local disk:
 
-### Run locally over `stdio` (Node.js 18+, zero dependencies)
+- **212 calibrated biological specimens** (`SPECIMEN_ATLAS_EN.md`, `SPECIMEN_ATLAS_ZH.md`, `SPECIMEN_ATLAS_ZH_TW.md`)
+- **212 inquiry-led observation guides** (`OBSERVATION_GUIDES_EN.md`, `OBSERVATION_GUIDES_ZH.md`, `OBSERVATION_GUIDES_ZH_TW.md`)
+- **9 NGSS Life Science curriculum standards** (`NGSS_CURRICULUM_MATRIX.md`)
+
+**Local MCP Tools (4)** & **Resources (3)**:
+- `search_microscope_slides` — multi-language token-scored search by organism, tissue, Latin name, category, or NGSS code
+- `inspect_microscope_slide` — calibrated optical metadata (`40x–1,000x oil NA 1.25`), trilingual names, NGSS codes, and related guides
+- `get_biology_observation_guide` — lookup across 212 published inquiry guides linked to canonical walkthroughs
+- `list_ngss_curriculum_slides` — list NGSS standards mapped to verified real optical slides
+- Resources: `wwai://catalog/summary`, `wwai://ngss/matrix`, `wwai://optics/calibration`
+
+### Run locally over `stdio` (Node.js 18+, zero dependencies, runs offline)
 
 ```bash
 npx -y github:stellarx-global/wwai-bio-microscope
@@ -133,11 +142,13 @@ Or add to Claude Desktop / Cursor / Windsurf MCP config:
 }
 ```
 
-### Run locally with Docker
+### Run locally with Docker (offline-capable)
 
 ```bash
 docker build -t wwai-bio-mcp https://github.com/stellarx-global/wwai-bio-microscope.git
 docker run -i --rm wwai-bio-mcp
 ```
 
-Both local `stdio` and Docker modes bridge transparently to the public stateless Streamable HTTP endpoint (`https://mcp.wwaibio.com/mcp`, MIT License, no API key required).
+### Optional Cloud Streamable HTTP Connector
+
+For browser or mobile AI clients that prefer a hosted HTTP endpoint instead of running the standalone local server, a separate cloud Streamable HTTP deployment is also available at `https://mcp.wwaibio.com/mcp` (listed on [Glama MCP Connectors](https://glama.ai/mcp/connectors/com.wwaibio/microscope)).

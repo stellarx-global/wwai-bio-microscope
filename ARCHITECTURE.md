@@ -50,3 +50,12 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 - **Optical capture baselines**: `Plan 4× (NA 0.25 -> 40×)`, `Plan 10× (NA 0.65 -> 100×)`, `Plan 40× (NA 0.65 -> 400×)`, `Plan 100× OIL (NA 1.25 -> 1,000×, ∞ / 0.17 mm)`.
 - **Screen display zoom**: Calibrated against `REFERENCE_CSS_PITCH_UM = 25,400 / 96 ≈ 264.5833 µm / CSS px` (`displayMagnification = 264.5833 / specimen_um_per_css_px`; `1 µm = 100 mm` at `100,000×` display zoom, explicitly badged `"Optical + Digital Zoom"` beyond `capture_ratio × 10`).
 - **Live docs**: [About & Optical Specs](https://wwaibio.com/about) · [Understanding Scale](https://wwaibio.com/guides/scale) · [300 Kit & Slide Comparisons](https://wwaibio.com/compare) · [GitHub Pages Docs Hub](https://stellarx-global.github.io/wwai-bio-microscope/)
+
+## Dual Execution Modes
+
+1. **Standalone Local `stdio` & Docker MCP Server (`src/catalog.mjs` + `src/server.mjs`, `v1.2.0`)**:
+   - Complete zero-dependency Node.js 18+ JSON-RPC 2.0 MCP server implemented inside this repository.
+   - Loads and indexes the bundled trilingual markdown datasets in `docs/` (`212` slides, `212` observation guides, `9` NGSS curriculum standards) directly from disk.
+   - Exposes 4 read-only tools and 3 JSON resources completely offline with **zero outbound HTTP requests**.
+2. **Optional Cloud Streamable HTTP Endpoint (`https://mcp.wwaibio.com/mcp`)**:
+   - Separate hosted deployment serving interactive WebP tile previews and live specimen metadata for cloud-only MCP clients.

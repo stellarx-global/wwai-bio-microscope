@@ -1,12 +1,19 @@
 {
   "name": "@wwaibio/mcp-server",
-  "version": "1.1.0",
-  "description": "MCP server for 220 real optical biology microscope slides with calibrated micron scale bars and NGSS observation guides",
+  "version": "1.2.0",
+  "description": "Standalone offline-capable MCP server indexing 212 calibrated optical biology microscope slides, trilingual inquiry guides, and NGSS life science standards",
   "license": "MIT",
   "type": "module",
   "bin": {
     "wwai-bio-mcp": "./bin/wwai-bio-mcp.mjs"
   },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
