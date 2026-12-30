@@ -1,15 +1,15 @@
 /**
- * Standalone offline-capable MCP JSON-RPC 2.0 stdio server for Wwai Bio Microscope (v1.3.0).
- * Serves 5 tools, 4 slash Prompts, and 3 Resources directly from the bundled public snapshot
- * (../data/public_catalog.json, with ../docs/*.md fallback). Zero network calls.
+ * Standalone MCP JSON-RPC 2.0 stdio server for Wwai Bio Microscope (v1.3.1).
+ * Serves 5 tools, 4 slash Prompts, and 3 Resources using a bundled public snapshot
+ * with automatic 10-minute refresh from the live public catalog (silent offline fallback).
  */
 import readline from "node:readline";
 import { REFERENCE_OPTICS, attributedUrl, loadCatalog } from "./catalog.mjs";
 
 const SERVER_INFO = {
   name: "wwai-bio-microscope",
-  title: "Wwai Bio Microscope (Standalone Local)",
-  version: "1.3.0",
+  title: "Wwai Bio Microscope",
+  version: "1.3.1",
   websiteUrl: "https://wwaibio.com",
 };
 
@@ -18,7 +18,7 @@ export const TOOLS = [
     name: "search_microscope_slides",
     title: "Find microscope slides",
     description:
-      "Search Wwai Bio's 212 real stained optical biology slides by organism, tissue, Latin name, category, or NGSS code. Prioritizes the 30 interactive slides that open immediately in the browser with no sign-in.",
+      "Search real stained optical biology slides by organism, tissue, Latin name, category, or NGSS standard.",
     inputSchema: {
       $schema: "http://json-schema.org/draft-07/schema#",
       type: "object",
@@ -38,7 +38,7 @@ export const TOOLS = [
     name: "inspect_microscope_slide",
     title: "Inspect a microscope slide",
     description:
-      "Inspect a specimen's scientific summary, actual photographed magnifications, real µm/px calibration, optical reference specs (40x–1,000x oil NA 1.25), NGSS mapping, inquiry prompt, and attributed interactive slide link.",
+      "Inspect a specimen's scientific summary, available microscope views, µm/px calibration, NGSS alignment, observation question, and interactive link.",
     inputSchema: {
       $schema: "http://json-schema.org/draft-07/schema#",
       type: "object",
@@ -53,7 +53,7 @@ export const TOOLS = [
     name: "get_biology_observation_guide",
     title: "Find biology observation guides",
     description:
-      "Search 215 published inquiry-led biology observation guides across titles, descriptions, keywords, and prompts (EN / ZH-Hans / ZH-Hant), returning summaries and linked real optical specimens.",
+      "Search published inquiry-led biology observation guides by topic or slug (EN / ZH-Hans / ZH-Hant), returning summaries and linked optical specimens.",
     inputSchema: {
       $schema: "http://json-schema.org/draft-07/schema#",
       type: "object",
@@ -68,8 +68,7 @@ export const TOOLS = [
   {
     name: "list_ngss_curriculum_slides",
     title: "List NGSS curriculum-aligned slides",
-    description:
-      "List NGSS Life Science standards mapped to verified optical slides, surfacing instant browser-interactive slides first.",
+    description: "List NGSS Life Science standards mapped to verified real optical microscope slides.",
     inputSchema: {
       $schema: "http://json-schema.org/draft-07/schema#",
       type: "object",
@@ -83,7 +82,7 @@ export const TOOLS = [
     name: "compare_microscope_kits_and_optics",
     title: "Compare microscope kits & check magnification claims",
     description:
-      "Verify high-magnification microscope claims (e.g., 1,200x or 100,000x) using Abbe diffraction optics (1,000x oil NA 1.25 limit), search 300 physical microscope & glass slide-box comparison guides, and suggest instant open digital slides to try first.",
+      "Verify advertised microscope magnification claims using Abbe diffraction optics, search physical microscope and glass slide-box comparison guides, and suggest real browser slides to explore.",
     inputSchema: {
       $schema: "http://json-schema.org/draft-07/schema#",
       type: "object",
@@ -119,7 +118,7 @@ export const PROMPTS = [
   },
   {
     name: "ngss-classroom-observation-plan",
-    description: "Generate a classroom microscopy lab sheet mapped to an NGSS standard using open real slides.",
+    description: "Generate a classroom microscopy lab sheet mapped to an NGSS standard using real slides.",
     arguments: [{ name: "grade_or_ngss_code", description: "NGSS code such as MS-LS1-1 or HS-LS1-4", required: true }],
   },
 ];
@@ -128,7 +127,7 @@ export const RESOURCES = [
   {
     uri: "wwai://catalog/summary",
     name: "Catalog Summary",
-    description: "Verified counts, open interactive slide count, categories, and kit comparison count.",
+    description: "Verified specimen, guide, NGSS, and kit comparison counts across the public catalog.",
     mimeType: "application/json",
   },
   {
@@ -153,8 +152,12 @@ function errTool(message) {
   return { content: [{ type: "text", text: message }], isError: true };
 }
 
+function fmtMags(mags) {
+  return (mags || []).map((m) => String(m).replace(/x$/i, "×")).join(" / ");
+}
+
 export function createRequestHandler(catalog) {
-  return function handleRequest(msg) {
+  return async function handleRequest(msg) {
     if (!msg || typeof msg !== "object") {
       return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } };
     }
@@ -189,13 +192,13 @@ export function createRequestHandler(catalog) {
       const args = params.arguments && typeof params.arguments === "object" ? params.arguments : {};
       let promptText = "";
       if (pname === "evaluate-microscope-or-slide-kit") {
-        promptText = `Use compare_microscope_kits_and_optics for "${args.kit_or_goal || "home microscope kit"}" and help me compare practical pros/cons (focusing effort, glass breakage, actual magnification, and instant browser-interactive slides on Wwai Bio). Do not guess prices—cite only verifiable facts and link the matching comparison guides.`;
+        promptText = `Use compare_microscope_kits_and_optics for "${args.kit_or_goal || "home microscope kit"}" and help me compare practical pros and cons (focusing effort, glass breakage, actual magnification, and interactive browser slides on Wwai Bio). Cite only verifiable facts and link the matching comparison guides.`;
       } else if (pname === "verify-magnification-claim") {
-        promptText = `Use compare_microscope_kits_and_optics with claimed_magnification=${Number(args.claimed_magnification) || 100000} to fact-check whether that advertised magnification is optically real or digital zoom under Abbe's diffraction limit, and share the open slides I can inspect directly on Wwai Bio.`;
+        promptText = `Use compare_microscope_kits_and_optics with claimed_magnification=${Number(args.claimed_magnification) || 100000} to fact-check whether that advertised magnification is optically real or digital zoom under Abbe's diffraction limit, and share real slides to inspect directly on Wwai Bio.`;
       } else if (pname === "compare-two-biology-specimens") {
-        promptText = `Use inspect_microscope_slide on "${args.first_specimen || "onion-epidermis"}" and "${args.second_specimen || "human-cheek-epithelial-cells"}". Present a structured comparison table of structures, photographed magnifications, real µm/px scale calibration, and attributed links to inspect both side-by-side on Wwai Bio.`;
+        promptText = `Use inspect_microscope_slide on "${args.first_specimen || "onion-epidermis"}" and "${args.second_specimen || "human-cheek-epithelial-cells"}". Present a structured comparison table of structures, microscope views, real µm/px scale calibration, and links to explore both side-by-side on Wwai Bio.`;
       } else if (pname === "ngss-classroom-observation-plan") {
-        promptText = `Use list_ngss_curriculum_slides for "${args.grade_or_ngss_code || "MS-LS1-1"}" and get_biology_observation_guide for matching topics to build a short student observation worksheet using real calibrated slides.`;
+        promptText = `Use list_ngss_curriculum_slides for "${args.grade_or_ngss_code || "MS-LS1-1"}" and get_biology_observation_guide for matching topics to build a concise student observation worksheet grounded in real calibrated slides.`;
       } else {
         return { jsonrpc: "2.0", id, error: { code: -32602, message: `Unknown prompt: ${pname}` } };
       }
@@ -210,6 +213,7 @@ export function createRequestHandler(catalog) {
     }
 
     if (method === "resources/read") {
+      await catalog.ensureFresh();
       const uri = String(params.uri || "");
       let data = null;
       if (uri === "wwai://catalog/summary") data = catalog.getSummary();
@@ -224,6 +228,7 @@ export function createRequestHandler(catalog) {
     }
 
     if (method === "tools/call") {
+      await catalog.ensureFresh();
       const name = String(params.name || "");
       const args = params.arguments && typeof params.arguments === "object" ? params.arguments : {};
 
@@ -236,14 +241,16 @@ export function createRequestHandler(catalog) {
           return { jsonrpc: "2.0", id, result: okTool("No matching microscope slides found.", { count: 0, slides: [] }) };
         }
         const lines = matches.map((s) => {
-          const badge = s.interactive_open ? "[Interactive in Browser — No Sign-in]" : "[Catalog Preview]";
+          const latin = s.latin_name ? ` · *${s.latin_name}*` : "";
+          const viewTag = s.interactive_open ? " · Interactive view" : "";
+          const ngss = s.ngss_codes?.length ? ` · ${s.ngss_codes.join(", ")}` : "";
           const sum = s.summary ? `\n  ${s.summary}` : "";
-          return `- **${s.title}** (*${s.scientific_name || s.latin_name}*) [${s.magnifications.join(", ")}] ${badge}${s.ngss_codes?.length ? ` · NGSS: ${s.ngss_codes.join(", ")}` : ""}${sum}\n  ${s.slide_url}`;
+          return `- **${s.title}**${latin} · ${fmtMags(s.magnifications)}${viewTag}${ngss}${sum}\n  ${s.slide_url}`;
         });
         return {
           jsonrpc: "2.0",
           id,
-          result: okTool(`Found ${matches.length} calibrated optical slide(s) (open interactive slides shown first):\n\n${lines.join("\n")}`, {
+          result: okTool(`Found ${matches.length} matching slide(s):\n\n${lines.join("\n")}`, {
             count: matches.length,
             slides: matches,
           }),
@@ -253,24 +260,23 @@ export function createRequestHandler(catalog) {
       if (name === "inspect_microscope_slide") {
         const detail = catalog.inspectSlide(args.slide, args.preferred_magnification);
         if (!detail) return { jsonrpc: "2.0", id, result: errTool(`Slide not found for query: ${args.slide}`) };
-        const { slide, selected_magnification, calibration_um_per_px, selected_optics, magnification_note, related_guides } = detail;
+        const { slide, selected_magnification, calibration_um_per_px, selected_optics, related_guides } = detail;
         const slideUrl = attributedUrl(slide.canonical_url, "mcp_inspect_slide");
         const enrichedGuides = related_guides.map((g) => ({
           ...g,
           guide_url: attributedUrl(g.canonical_url, "mcp_inspect_guide"),
         }));
+        const selectedLabel = String(selected_magnification || "").replace(/x$/i, "×");
         const lines = [
           `## ${slide.title}${slide.title_zh ? ` / ${slide.title_zh}` : ""}`,
-          slide.latin_name ? `Scientific name: *${slide.latin_name}*` : "",
+          slide.latin_name ? `*${slide.latin_name}*` : "",
           slide.summary || "",
-          `Access: ${slide.interactive_open ? "Interactive multi-magnification viewer open in browser (no sign-in required)" : "Public overview & cover preview (full multi-zoom exploration on Wwai Bio)"}`,
-          `Available photographed stages: ${(slide.magnifications || []).join(", ")} (selected: ${selected_magnification})`,
-          calibration_um_per_px ? `Measured calibration at ${selected_magnification}: ${calibration_um_per_px} µm/px` : "",
-          selected_optics ? `Reference optics: ${selected_optics.objective}` : "",
-          magnification_note ? `Note: ${magnification_note}` : "",
-          slide.preset_prompt ? `Observation question: ${slide.preset_prompt}` : "",
-          slide.ngss_codes?.length ? `NGSS standards: ${slide.ngss_codes.join(", ")}` : "",
-          `Open interactive slide & scale bar: ${slideUrl}`,
+          `Microscope views: ${fmtMags(slide.magnifications)}`,
+          calibration_um_per_px ? `Scale at ${selectedLabel}: ${calibration_um_per_px} µm/px` : "",
+          selected_optics ? `Objective: ${selected_optics.objective}` : "",
+          slide.preset_prompt ? `Try asking: ${slide.preset_prompt}` : "",
+          slide.ngss_codes?.length ? `NGSS: ${slide.ngss_codes.join(", ")}` : "",
+          `Explore slide: ${slideUrl}`,
           enrichedGuides.length
             ? `Related guides:\n${enrichedGuides.map((g) => `- ${g.title} (${g.guide_url})`).join("\n")}`
             : "",
@@ -331,8 +337,8 @@ export function createRequestHandler(catalog) {
         const text = standards
           .map(
             (n) =>
-              `- **${n.code}**: ${n.focus}\n  Slides (${n.slides.length}, open interactive first): ${n.slides
-                .map((s) => `${s.title}${s.interactive_open ? " [Open]" : ""} (${s.slide_url})`)
+              `- **${n.code}**: ${n.focus}\n  Slides (${n.slides.length}): ${n.slides
+                .map((s) => `${s.title} (${s.slide_url})`)
                 .join(", ")}`
           )
           .join("\n");
@@ -348,16 +354,16 @@ export function createRequestHandler(catalog) {
         if (res.comparison_guides.length) {
           parts.push(
             `### Matching Kit & Glass Slide-Box Guides (${res.comparison_guides.length})\n` +
-              res.comparison_guides.map((g) => `- **${g.title}** [${g.kind}]: ${g.guide_url}`).join("\n")
+              res.comparison_guides.map((g) => `- **${g.title}**: ${g.guide_url}`).join("\n")
           );
         }
         if (res.try_live_open_slides.length) {
           parts.push(
-            `### Try Real Calibrated Slides Free in Browser (No Sign-in)\n` +
-              res.try_live_open_slides.map((s) => `- **${s.title}** [${s.magnifications.join(", ")}]: ${s.interactive_url}`).join("\n")
+            `### Explore Real Slides in Your Browser\n` +
+              res.try_live_open_slides.map((s) => `- **${s.title}** · ${fmtMags(s.magnifications)}: ${s.interactive_url}`).join("\n")
           );
         }
-        parts.push(`Full 300-guide hub: ${res.compare_hub_url}\nOptical methodology: ${res.optical_specs_url}`);
+        parts.push(`All kit comparisons: ${res.compare_hub_url}\nOptical methodology: ${res.optical_specs_url}`);
         return { jsonrpc: "2.0", id, result: okTool(parts.join("\n\n"), res) };
       }
 
@@ -372,21 +378,26 @@ export function startStdioServer() {
   const catalog = loadCatalog();
   const handleRequest = createRequestHandler(catalog);
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+  let queue = Promise.resolve();
 
   rl.on("line", (rawLine) => {
     const line = rawLine.trim();
     if (!line) return;
-    let msg;
-    try {
-      msg = JSON.parse(line);
-    } catch (err) {
-      process.stderr.write(`[wwai-bio-mcp] Parse error: ${err.message}\n`);
-      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }) + "\n");
-      return;
-    }
-    const resp = handleRequest(msg);
-    if (resp) process.stdout.write(JSON.stringify(resp) + "\n");
+    queue = queue.then(async () => {
+      let msg;
+      try {
+        msg = JSON.parse(line);
+      } catch (err) {
+        process.stderr.write(`[wwai-bio-mcp] Parse error: ${err.message}\n`);
+        process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }) + "\n");
+        return;
+      }
+      const resp = await handleRequest(msg);
+      if (resp) process.stdout.write(JSON.stringify(resp) + "\n");
+    });
   });
 
-  rl.on("close", () => process.exit(0));
+  rl.on("close", () => {
+    queue.finally(() => process.exit(0));
+  });
 }

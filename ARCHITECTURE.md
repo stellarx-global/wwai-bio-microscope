@@ -53,9 +53,9 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 
 ## Dual Execution Modes
 
-1. **Standalone Local `stdio` & Docker MCP Server (`src/catalog.mjs` + `src/server.mjs`, `v1.3.0`)**:
+1. **Standalone Local `stdio` & Docker MCP Server (`src/catalog.mjs` + `src/server.mjs`, `v1.3.1`)**:
    - Complete zero-dependency Node.js 18+ JSON-RPC 2.0 MCP server implemented inside this repository.
    - Loads and indexes the bundled trilingual markdown datasets in `docs/` (`212` slides, `212` observation guides, `9` NGSS curriculum standards) directly from disk.
-   - Exposes 5 read-only tools (including `compare_microscope_kits_and_optics`), 4 slash Prompts, and 3 JSON resources completely offline with **zero outbound HTTP requests**.
+   - Exposes 5 read-only tools (including `compare_microscope_kits_and_optics`), 4 slash Prompts, and 3 JSON resources from the bundled public snapshot (`data/public_catalog.json`) with automatic 10-minute refresh from the live public catalog and silent offline fallback.
 2. **Optional Cloud Streamable HTTP Endpoint (`https://mcp.wwaibio.com/mcp`)**:
    - Separate hosted deployment serving interactive WebP tile previews and live specimen metadata for cloud-only MCP clients.

@@ -1,7 +1,7 @@
 {
   "name": "@wwaibio/mcp-server",
-  "version": "1.3.0",
-  "description": "Standalone offline-capable MCP server indexing 212 calibrated optical biology slides (30 open interactive), 215 inquiry guides, 9 NGSS standards, and 300 microscope kit comparison guides",
+  "version": "1.3.1",
+  "description": "Standalone MCP server for real calibrated optical biology microscope slides, inquiry guides, NGSS standards, and microscope kit comparison guides",
   "license": "MIT",
   "type": "module",
   "bin": {
