@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope：220 张真实光学显微玻片与 AI 生物连接器
+# Wwai Bio Microscope：212 张真实光学显微玻片与 AI 生物连接器
 
 **[ 官方网站 ](https://wwaibio.com/zh-Hans?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo)** · **[ 在线标本库 ](https://wwaibio.com/zh-Hans/specimens?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo)** · **[ 生物科普问答 ](https://wwaibio.com/zh-Hans/qa?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo)** · **[ 安卓客户端 ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-CN)** · **[ iOS 客户端 ](https://apps.apple.com/sg/app/wwai/id6800639725)** · **[ 系统架构 ](ARCHITECTURE.md)** · **[ 安全与隐私 ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** 将 **220 张真实物理光学数字显微玻片**（含精确微米 `µm` 标尺与 NGSS 课标映射）及 **220 篇结构化观察指南** 接入网页端、移动端 App 与主流 AI 助手（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）。所有切片均为真实显微光学实拍，绝无 AI 伪造细胞结构。
+**Wwai Bio Microscope** 将 **212 张真实物理光学数字显微玻片**（含精确微米 `µm` 标尺与 NGSS 课标映射）及 **212 篇结构化观察指南** 接入网页端、移动端 App 与主流 AI 助手（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）。所有切片均为真实显微光学实拍，绝无 AI 伪造细胞结构。
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -20,7 +20,7 @@
 
 | 客户端 / 入口 | 直达地址 | 核心场景 |
 | :--- | :--- | :--- |
-| **网页版数字显微镜** | [wwaibio.com/zh-Hans](https://wwaibio.com/zh-Hans?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo) | 免安装浏览器十亿像素缩放、微米标尺测量与 220 篇科普问答 |
+| **网页版数字显微镜** | [wwaibio.com/zh-Hans](https://wwaibio.com/zh-Hans?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo) | 免安装浏览器十亿像素缩放、微米标尺测量与 212 篇科普问答 |
 | **Android 安卓版（Google Play）** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=zh-CN) | 手机触控观片、随时随地生物实验复习与观察记录 |
 | **iOS 版（App Store）** | [App Store · `id6800639725`](https://apps.apple.com/sg/app/wwai/id6800639725) | iPhone / iPad 流畅光学切片浏览与随身生物实验室 |
 | **远程只读 MCP 网关** | `https://mcp.wwaibio.com/mcp` | 免登录 Streamable HTTP（官方注册表 `com.wwaibio/microscope`） |
@@ -70,10 +70,10 @@
 
 ## 全量真实标本与科普问答索引（848 个已验证页面）
 
-- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_zh_hans&utm_campaign=mcp_repo)
 

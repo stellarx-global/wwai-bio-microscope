@@ -12,7 +12,7 @@
 
 ---
 
-**Wwai Bio Microscope** brings **220 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **220 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
+**Wwai Bio Microscope** brings **212 real optical biology microscope slides** with calibrated micron (`µm`) scale bars, NGSS life science standard alignment, and **212 structured observation guides** directly to browsers, mobile apps, and AI agents (ChatGPT, Claude, Google Antigravity, Gemini CLI, and VS Code `@mcp`) — with zero AI-synthesized cell imagery.
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -22,7 +22,7 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 | Platform | Access Link | Best For |
 | :--- | :--- | :--- |
-| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) | Gigapixel browser pan/zoom, calibrated scale bars & 220 Q&A guides |
+| **Web Digital Microscope** | [wwaibio.com](https://wwaibio.com/?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo) | Gigapixel browser pan/zoom, calibrated scale bars & 212 Q&A guides |
 | **Android App (Google Play)** | [Google Play · `com.stellarx.wwai`](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en) | Mobile biology lab exploration, touch zoom & classroom review |
 | **iOS App (App Store)** | [App Store · `id6800639725`](https://apps.apple.com/us/app/wwai/id6800639725) | iPhone & iPad microscopy companion with crisp optical slide viewing |
 | **Remote MCP Server** | `https://mcp.wwaibio.com/mcp` | Public read-only Streamable HTTP (`com.wwaibio/microscope`) |
@@ -72,12 +72,12 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 ## Complete Real-Data Specimen & Guide Atlas (848 Verified Pages)
 
-- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
-- [繁體中文標本全表（220 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
-- [繁體中文觀察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
+- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [繁體中文標本全表（212 份真實光學切片）](docs/SPECIMEN_ATLAS_ZH_TW.md)
+- [繁體中文觀察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH_TW.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_en&utm_campaign=mcp_repo)
 - [Official Web MCP Guide](https://wwaibio.com/mcp)
@@ -102,26 +102,26 @@ Explore the same verified specimen catalog seamlessly across web browsers, mobil
 
 ## Optical Honesty (40×–1,000× NA 1.25 Oil vs. 100,000× Display Zoom) & Kit Comparisons
 
-Consumer microscope listings claiming “40,000×–100,000×” optical power violate visible-light diffraction limits (`d = λ / (2 × NA) ≈ 200–220 nm` at `NA 1.25` oil, true useful optical limit `~1,000×–1,500×`). Wwai Bio separates **real optical capture objectives** (`Plan 4× NA 0.25 → 40×`, `Plan 10× NA 0.65 → 100×`, `Plan 40× NA 0.65 → 400×`, `Plan 100× OIL NA 1.25 → 1,000×`) from **calibrated 96 DPI screen display zoom** (`1 µm = 100 mm` at `100,000×`, explicitly labeled **“Optical + Digital Zoom”** beyond `capture × 10` with synchronized `µm/nm` scale bars).
+Consumer microscope listings claiming “40,000×–100,000×” optical power violate visible-light diffraction limits (`d = λ / (2 × NA) ≈ 200–212 nm` at `NA 1.25` oil, true useful optical limit `~1,000×–1,500×`). Wwai Bio separates **real optical capture objectives** (`Plan 4× NA 0.25 → 40×`, `Plan 10× NA 0.65 → 100×`, `Plan 40× NA 0.65 → 400×`, `Plan 100× OIL NA 1.25 → 1,000×`) from **calibrated 96 DPI screen display zoom** (`1 µm = 100 mm` at `100,000×`, explicitly labeled **“Optical + Digital Zoom”** beyond `capture × 10` with synchronized `µm/nm` scale bars).
 
 - [Optical Specs & About (English)](https://wwaibio.com/about) · [Understanding Scale Guide](https://wwaibio.com/guides/scale)
 - [300 Microscope & Slide Kit Comparisons](https://wwaibio.com/compare) (212+ published real slides, 30 core slides free without sign-in)
 - [GitHub Pages Technical Docs](https://stellarx-global.github.io/wwai-bio-microscope/)
 
-## Standalone Local `stdio` & Docker MCP Server (`v1.2.0` — Offline-Capable)
+## Standalone Local `stdio` & Docker MCP Server (`v1.3.0` — Offline-Capable)
 
-This repository includes a complete, **self-contained Node.js 18+ MCP server implementation** (`src/catalog.mjs`, `src/server.mjs`, `bin/wwai-bio-mcp.mjs`) with zero external runtime dependencies and **zero network calls**. It parses and indexes the bundled trilingual optical dataset directly from `docs/` on local disk:
+This repository includes a complete, **self-contained Node.js 18+ MCP server implementation** (`src/catalog.mjs`, `src/server.mjs`, `bin/wwai-bio-mcp.mjs`) with zero external runtime dependencies and **zero network calls**. It loads the bundled sanitized public snapshot (`data/public_catalog.json`, with automatic fallback to `docs/*.md`) directly from local disk:
 
-- **212 calibrated biological specimens** (`SPECIMEN_ATLAS_EN.md`, `SPECIMEN_ATLAS_ZH.md`, `SPECIMEN_ATLAS_ZH_TW.md`)
-- **212 inquiry-led observation guides** (`OBSERVATION_GUIDES_EN.md`, `OBSERVATION_GUIDES_ZH.md`, `OBSERVATION_GUIDES_ZH_TW.md`)
-- **9 NGSS Life Science curriculum standards** (`NGSS_CURRICULUM_MATRIX.md`)
+- **212 real stained biological specimens** (`30` open interactive in browser with zero sign-in; `39` include `400×` captures; `1,000×` oil-immersion `NA 1.25` optical reference & expanding captures)
+- **215 inquiry-led observation guides** (EN / ZH-Hans / ZH-Hant summaries, keywords, and prompts)
+- **9 NGSS Life Science curriculum standards**
+- **300 physical microscope & glass slide-box comparison guides** (`https://wwaibio.com/compare`)
 
-**Local MCP Tools (4)** & **Resources (3)**:
-- `search_microscope_slides` — multi-language token-scored search by organism, tissue, Latin name, category, or NGSS code
-- `inspect_microscope_slide` — calibrated optical metadata (`40x–1,000x oil NA 1.25`), trilingual names, NGSS codes, and related guides
-- `get_biology_observation_guide` — lookup across 212 published inquiry guides linked to canonical walkthroughs
-- `list_ngss_curriculum_slides` — list NGSS standards mapped to verified real optical slides
-- Resources: `wwai://catalog/summary`, `wwai://ngss/matrix`, `wwai://optics/calibration`
+**Local MCP Capabilities**:
+- **5 Tools**: `search_microscope_slides`, `inspect_microscope_slide`, `get_biology_observation_guide`, `list_ngss_curriculum_slides`, and `compare_microscope_kits_and_optics` (fact-checks advertised magnification claims via Abbe diffraction physics + matches 300 kit guides + recommends instant open digital slides)
+- **4 Slash Prompts**: `/evaluate-microscope-or-slide-kit`, `/verify-magnification-claim`, `/compare-two-biology-specimens`, `/ngss-classroom-observation-plan`
+- **3 Resources**: `wwai://catalog/summary`, `wwai://ngss/matrix`, `wwai://optics/calibration`
+- Outbound `wwaibio.com` links include `utm_source=mcp_local` attribution for end-to-end funnel measurement.
 
 ### Run locally over `stdio` (Node.js 18+, zero dependencies, runs offline)
 
@@ -151,4 +151,4 @@ docker run -i --rm wwai-bio-mcp
 
 ### Optional Cloud Streamable HTTP Connector
 
-For browser or mobile AI clients that prefer a hosted HTTP endpoint instead of running the standalone local server, a separate cloud Streamable HTTP deployment is also available at `https://mcp.wwaibio.com/mcp` (listed on [Glama MCP Connectors](https://glama.ai/mcp/connectors/com.wwaibio/microscope)).
+For browser or mobile AI clients that prefer a hosted HTTP endpoint instead of running the standalone local server, a separate cloud Streamable HTTP deployment is available at `https://mcp.wwaibio.com/mcp` (listed on [Glama MCP Connectors](https://glama.ai/mcp/connectors/com.wwaibio/microscope)).

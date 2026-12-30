@@ -20,7 +20,7 @@ OCI Load Balancer (Pure IPv4 A record · TLS 1.2 · SNI)
         │
         ▼
 Redundant Stateless wwai-mcp Nodes (gray2 & heart · Node.js 22)
-        │  In-memory read cache (212 specimens · 25 interactive · 212 guides)
+        │  In-memory read cache (212 specimens · 30 interactive · 212 guides)
         ▼
 Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 ```
@@ -29,8 +29,8 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 
 1. **Zero Fabricated Imagery**: All 212 specimens are real prepared biological slides digitized optically with calibrated `px_per_um` metadata.
 2. **Strict Access-Boundary Enforcement**:
-   - **25 open interactive specimens** return calibrated WebP tile layers and render inside `ui://widget/slide-viewer.html`.
-   - **187 controlled specimens** return only `cover_preview_url`, taxonomy metadata, and the canonical `https://wwaibio.com/specimens/<slug>` URL (`sources: []`, zero deep-zoom tile leakage).
+   - **30 open interactive specimens** return calibrated WebP tile layers and render inside `ui://widget/slide-viewer.html`.
+   - **182 catalog specimens** return only `cover_preview_url`, taxonomy metadata, and the canonical `https://wwaibio.com/specimens/<slug>` URL (`sources: []`, zero deep-zoom tile leakage).
 3. **Cross-Platform Shared Knowledge Graph**:
    - **Web**: [`wwaibio.com`](https://wwaibio.com/) (EN) & [`wwaibio.com/zh-Hans`](https://wwaibio.com/zh-Hans) (简体中文) — 860 indexed URLs in `sitemap.xml`.
    - **Android**: [`com.stellarx.wwai` on Google Play](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=en).
@@ -43,7 +43,7 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 - [English Specimen Atlas (212 Slides)](docs/SPECIMEN_ATLAS_EN.md)
 - [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
 - [English Observation Guides (212 Guides)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [简体中文观察指南全表（215 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 
 ## Optical Capture vs. Calibrated Display Magnification Reference
 
@@ -53,9 +53,9 @@ Real Optical Specimen & Calibration API + Public CDN (public-wwai.stellarx.tech)
 
 ## Dual Execution Modes
 
-1. **Standalone Local `stdio` & Docker MCP Server (`src/catalog.mjs` + `src/server.mjs`, `v1.2.0`)**:
+1. **Standalone Local `stdio` & Docker MCP Server (`src/catalog.mjs` + `src/server.mjs`, `v1.3.0`)**:
    - Complete zero-dependency Node.js 18+ JSON-RPC 2.0 MCP server implemented inside this repository.
    - Loads and indexes the bundled trilingual markdown datasets in `docs/` (`212` slides, `212` observation guides, `9` NGSS curriculum standards) directly from disk.
-   - Exposes 4 read-only tools and 3 JSON resources completely offline with **zero outbound HTTP requests**.
+   - Exposes 5 read-only tools (including `compare_microscope_kits_and_optics`), 4 slash Prompts, and 3 JSON resources completely offline with **zero outbound HTTP requests**.
 2. **Optional Cloud Streamable HTTP Endpoint (`https://mcp.wwaibio.com/mcp`)**:
    - Separate hosted deployment serving interactive WebP tile previews and live specimen metadata for cloud-only MCP clients.

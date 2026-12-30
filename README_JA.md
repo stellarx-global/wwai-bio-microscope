@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope：220 枚の実測光学顕微鏡スライド & AI MCP サーバー
+# Wwai Bio Microscope：212 枚の実測光学顕微鏡スライド & AI MCP サーバー
 
 **[ 公式サイト ](https://wwaibio.com/?utm_source=github&utm_medium=readme_ja&utm_campaign=mcp_repo)** · **[ 標本カタログ ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_ja&utm_campaign=mcp_repo)** · **[ 生物 Q&A ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_ja&utm_campaign=mcp_repo)** · **[ Android アプリ ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=ja)** · **[ iOS アプリ ](https://apps.apple.com/jp/app/wwai/id6800639725)** · **[ アーキテクチャ ](ARCHITECTURE.md)** · **[ セキュリティ ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** は、校正済みマイクロメートル（`µm`）スケールバーと NGSS 準拠メタデータを備えた **220 枚の実写光学顕微鏡スライド** と **220 件の観察ガイド** を、Web ブラウザ・モバイルアプリ・AI エージェント（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）へ提供します。
+**Wwai Bio Microscope** は、校正済みマイクロメートル（`µm`）スケールバーと NGSS 準拠メタデータを備えた **212 枚の実写光学顕微鏡スライド** と **212 件の観察ガイド** を、Web ブラウザ・モバイルアプリ・AI エージェント（ChatGPT、Claude、Google Antigravity、Gemini CLI、VS Code `@mcp`）へ提供します。
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@
 
 ## 全標本・観察ガイド索引（検証済み 848 ページ）
 
-- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_ja&utm_campaign=mcp_repo)
 

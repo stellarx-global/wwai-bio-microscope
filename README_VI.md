@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wwai Bio Microscope: 220 Tiêu Bản Quang Học Thật & Máy Chủ MCP
+# Wwai Bio Microscope: 212 Tiêu Bản Quang Học Thật & Máy Chủ MCP
 
 **[ Trang chủ ](https://wwaibio.com/?utm_source=github&utm_medium=readme_vi&utm_campaign=mcp_repo)** · **[ Mẫu vật ](https://wwaibio.com/specimens?utm_source=github&utm_medium=readme_vi&utm_campaign=mcp_repo)** · **[ Hỏi đáp ](https://wwaibio.com/qa?utm_source=github&utm_medium=readme_vi&utm_campaign=mcp_repo)** · **[ Android App ](https://play.google.com/store/apps/details?id=com.stellarx.wwai&hl=vi)** · **[ iOS App ](https://apps.apple.com/vn/app/wwai/id6800639725)** · **[ Kiến trúc ](ARCHITECTURE.md)** · **[ Bảo mật ](SECURITY.md)**
 
@@ -10,7 +10,7 @@
 
 ---
 
-**Wwai Bio Microscope** cung cấp **220 tiêu bản sinh học quang học thật** kèm thước đo micromet (`µm`), chuẩn NGSS và **220 hướng dẫn quan sát** trên web, ứng dụng di động và các AI agent (ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`).
+**Wwai Bio Microscope** cung cấp **212 tiêu bản sinh học quang học thật** kèm thước đo micromet (`µm`), chuẩn NGSS và **212 hướng dẫn quan sát** trên web, ứng dụng di động và các AI agent (ChatGPT, Claude, Google Antigravity, Gemini CLI, VS Code `@mcp`).
 
 ![Wwai Bio Microscope interactive viewer showing calibrated onion epidermis slide and micron scale bar](./assets/showcase-2-interactive-viewer.png)
 
@@ -70,10 +70,10 @@ Cùng một kho tiêu bản chuẩn xác trên trình duyệt, điện thoại v
 
 ## Danh mục đầy đủ tiêu bản & hướng dẫn (848 trang đã xác thực)
 
-- [English Specimen Atlas (220 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
-- [简体中文标本全表（220 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
-- [English Observation Guides (220 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
-- [简体中文观察指南全表（220 篇）](docs/OBSERVATION_GUIDES_ZH.md)
+- [English Specimen Atlas (212 Real Optical Slides)](docs/SPECIMEN_ATLAS_EN.md)
+- [简体中文标本全表（212 份真实光学切片）](docs/SPECIMEN_ATLAS_ZH.md)
+- [English Observation Guides (212 Walkthroughs)](docs/OBSERVATION_GUIDES_EN.md)
+- [简体中文观察指南全表（212 篇）](docs/OBSERVATION_GUIDES_ZH.md)
 - [NGSS Life Science Curriculum Matrix](docs/NGSS_CURRICULUM_MATRIX.md)
 - [Microscope Scale & Calibration Guide](https://wwaibio.com/guides/scale?utm_source=github&utm_medium=readme_vi&utm_campaign=mcp_repo)
 

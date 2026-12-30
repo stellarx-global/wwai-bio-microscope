@@ -1,45 +1,136 @@
 /**
- * Local catalog parser and search index for Wwai Bio Microscope.
- * Reads bundled trilingual markdown datasets directly from ../docs with zero network calls.
+ * Offline-capable catalog loader, search engine, and commercialization kit/optics
+ * comparison helper for Wwai Bio Microscope MCP v1.3.0.
+ *
+ * Primary data source: ../data/public_catalog.json (sanitized public snapshot:
+ *   212 calibrated specimens, 30 instant sign-in-free interactive slides,
+ *   39 with 400x captures, 215 QA guides with descriptions/keywords/prompts,
+ *   9 NGSS standards, and 300 physical kit/slide-box comparison guides).
+ * Fallback: ../docs/*.md markdown tables.
+ *
+ * Zero external network calls and zero third-party runtime dependencies.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_DATA_PATH = path.resolve(__dirname, "..", "data", "public_catalog.json");
 const DEFAULT_DOCS_DIR = path.resolve(__dirname, "..", "docs");
+const SITE_BASE = "https://wwaibio.com";
+const REFERENCE_CSS_PITCH_UM = 25400 / 96; // ~264.5833 um/CSS px at 96 DPI
 
 export const REFERENCE_OPTICS = {
   "40x": {
     objective: "Plan 4x NA 0.25",
-    eyepiece: "10x",
+    eyepiece: "WF 10x / 18 mm",
     total_magnification: "40x",
     typical_um_per_px: 6.67,
     notes: "Wide-field survey view for whole mounts and tissue cross-sections.",
   },
   "100x": {
     objective: "Plan 10x NA 0.65",
-    eyepiece: "10x",
+    eyepiece: "WF 10x / 18 mm",
     total_magnification: "100x",
     typical_um_per_px: 2.38,
     notes: "Intermediate structural framing for stomata, vascular bundles, and colonies.",
   },
   "400x": {
     objective: "Plan 40x NA 0.65",
-    eyepiece: "10x",
+    eyepiece: "WF 10x / 18 mm",
     total_magnification: "400x",
     typical_um_per_px: 0.65,
     notes: "High-power cellular detail for epidermal cells, blood smears, and mitosis.",
   },
   "1000x": {
     objective: "Plan 100x Oil NA 1.25",
-    eyepiece: "10x",
+    eyepiece: "WF 10x / 18 mm",
     total_magnification: "1000x",
     typical_um_per_px: 0.25,
     abbe_diffraction_limit_um: 0.22,
-    notes: "Oil-immersion optical ceiling (~0.22 µm Abbe resolution limit at 550 nm green light).",
+    notes: "Oil-immersion optical reference ceiling (~0.22 µm Abbe lateral resolution limit at 550 nm green light). Operations is progressively expanding oil-immersion captures.",
   },
 };
+
+export function attributedUrl(url, campaign = "mcp_local_tool") {
+  const clean = String(url || "").split("?", 1)[0].trim();
+  if (!clean.startsWith(SITE_BASE)) return clean;
+  const params = new URLSearchParams({
+    utm_source: "mcp_local",
+    utm_medium: "mcp",
+    utm_campaign: campaign,
+  });
+  return `${clean}?${params.toString()}`;
+}
+
+function tokenize(text) {
+  return String(text || "")
+    .toLowerCase()
+    .split(/[^a-z0-9\u4e00-\u9fff]+/i)
+    .filter((t) => t.length >= 1);
+}
+
+function scoreMatch(primaryText, extraTexts, rawQuery, tokens) {
+  if (!rawQuery) return 1;
+  const q = rawQuery.toLowerCase();
+  const primary = String(primaryText || "").toLowerCase();
+  const full = [primary, ...extraTexts.map((x) => String(x || "").toLowerCase())].join(" ");
+  let score = 0;
+  if (primary === q) score += 120;
+  else if (primary.includes(q)) score += 45;
+  if (full.includes(q)) score += 25;
+  for (const tok of tokens) {
+    if (tok.length < 2 && !/[\u4e00-\u9fff]/.test(tok)) continue;
+    if (primary.includes(tok)) score += 10;
+    else if (full.includes(tok)) score += 5;
+  }
+  return score;
+}
+
+function evaluateOpticalClaim(claimedMag) {
+  const n = Number(claimedMag);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  if (n <= 400) {
+    return {
+      claimed_magnification: n,
+      verdict: "achievable_dry_optical",
+      explanation: `${n}× is genuinely achievable with standard dry achromat/plan glass objectives (4×–40× paired with a 10× eyepiece), provided illumination, condenser alignment, and focus are properly set.`,
+      abbe_reference_limit_um: 0.42,
+    };
+  }
+  if (n <= 1000) {
+    return {
+      claimed_magnification: n,
+      verdict: "achievable_oil_immersion_near_ceiling",
+      explanation: `${n}× sits near the physical ceiling of visible-light microscopy. True useful magnification above ~400×–600× requires a Plan 100× Oil Immersion objective (NA 1.25), immersion oil, and careful focusing; Abbe's diffraction limit (d = λ / (2 × NA)) caps lateral resolution near ~0.22 µm at 550 nm green light.`,
+      abbe_reference_limit_um: 0.22,
+    };
+  }
+  if (n <= 2000) {
+    return {
+      claimed_magnification: n,
+      verdict: "borderline_or_empty_magnification",
+      explanation: `${n}× is at or beyond the typical useful limit of compound light optics (~1,000×–1,250× with NA 1.25–1.40 oil). Extra eyepiece/digital enlargement yields empty magnification (larger blur, no new optical detail).`,
+      abbe_reference_limit_um: 0.22,
+    };
+  }
+  return {
+    claimed_magnification: n,
+    verdict: "empty_digital_zoom_marketing_claim",
+    explanation: `No consumer light microscope achieves ${n.toLocaleString("en-US")}× optical resolution. Visible light (λ ≈ 550 nm) through oil-immersion optics (NA 1.25) obeys Abbe's limit d = λ / (2 × NA) ≈ 0.22 µm, capping useful optical magnification around 1,000×. Higher numbers are digital screen zoom or marketing math. On Wwai Bio, screen display zoom is explicitly labeled and calculated from the calibrated specimen scale at 96 DPI: display_magnification = (25,400 ÷ 96 ≈ ${REFERENCE_CSS_PITCH_UM.toFixed(2)} µm/CSS px) ÷ specimen_µm_per_css_px.`,
+    abbe_reference_limit_um: 0.22,
+    reference_css_pitch_um: Number(REFERENCE_CSS_PITCH_UM.toFixed(4)),
+    transparency_guide_url: attributedUrl(`${SITE_BASE}/about`, "mcp_optics_claim"),
+  };
+}
+
+function safeReadJson(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
 
 function stripUtm(url) {
   return String(url || "").split("?", 1)[0].trim();
@@ -57,195 +148,66 @@ function normalizeCategory(sectionTitle) {
   return "microscopy";
 }
 
-function safeReadUtf8(filePath) {
-  try {
-    return fs.readFileSync(filePath, "utf8");
-  } catch {
-    return "";
-  }
-}
-
-function parseSpecimenAtlas(mdText) {
-  const entries = [];
+function loadFallbackFromDocs(docsDir) {
+  const atlasEn = fs.readFileSync(path.join(docsDir, "SPECIMEN_ATLAS_EN.md"), "utf8");
+  const slides = [];
   let sectionTitle = "";
-  for (const rawLine of mdText.split(/\r?\n/)) {
+  for (const rawLine of atlasEn.split(/\r?\n/)) {
     const line = rawLine.trim();
     const mCat = line.match(/^##\s+(.+?)\s*\(\d+\)\s*$/);
     if (mCat) {
       sectionTitle = mCat[1].trim();
       continue;
     }
-    if (!line.startsWith("| ") || line.startsWith("| ---") || line.startsWith("| :---")) {
-      continue;
-    }
-    const parts = line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((p) => p.trim());
+    if (!line.startsWith("| ") || line.startsWith("| ---") || line.startsWith("| :---")) continue;
+    const parts = line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((p) => p.trim());
     if (parts.length < 4) continue;
-    const linkMatch = parts[3].match(/\(https:\/\/wwaibio\.com\/(?:[a-zA-Z-]+\/)?specimens\/([^)?#\s]+)(?:\?[^)]*)?\)/);
-    if (!linkMatch) continue;
-    const slug = linkMatch[1].trim();
-    const urlMatch = parts[3].match(/\((https:\/\/wwaibio\.com\/[^)\s]+)\)/);
-    const mags = parts[2]
-      .split(/[,;·/]+/)
-      .map((m) => m.trim().toLowerCase().replace("×", "x"))
-      .filter(Boolean);
-    entries.push({
-      slug,
+    const m = parts[3].match(/\(https:\/\/wwaibio\.com\/(?:[a-zA-Z-]+\/)?specimens\/([^)?#\s]+)/);
+    if (!m) continue;
+    slides.push({
+      slug: m[1].trim(),
       title: parts[0],
-      scientific_name: parts[1].replace(/^\*+|\*+$/g, "").trim(),
-      section_category: sectionTitle,
+      title_zh: "",
+      title_zh_tw: "",
+      latin_name: parts[1].replace(/^\*+|\*+$/g, "").trim(),
       category: normalizeCategory(sectionTitle),
-      magnifications: mags,
-      canonical_url: stripUtm(urlMatch ? urlMatch[1] : `https://wwaibio.com/specimens/${slug}`),
+      taxonomy: {},
+      summary: "",
+      magnifications: parts[2].split(/[,;·/]+/).map((x) => x.trim().toLowerCase().replace("×", "x")).filter(Boolean),
+      calibration_um_per_px: {},
+      interactive_open: false,
+      cover_preview_url: "",
+      ngss_codes: [],
+      linked_guide_slugs: [],
+      preset_prompt: "",
     });
   }
-  return entries;
+  return {
+    schema_version: "1.3.0-docs-fallback",
+    slides,
+    guides: [],
+    ngss_standards: [],
+    comparisons: [],
+  };
 }
 
-function parseAtlasTitlesBySlug(mdText) {
-  const map = new Map();
-  for (const item of parseSpecimenAtlas(mdText)) {
-    map.set(item.slug, item.title);
-  }
-  return map;
-}
-
-function parseObservationGuides(mdText) {
-  const entries = [];
-  let sectionTitle = "";
-  for (const rawLine of mdText.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    const mCat = line.match(/^##\s+(.+?)\s*\(\d+\)\s*$/);
-    if (mCat) {
-      sectionTitle = mCat[1].trim();
-      continue;
-    }
-    if (!line.startsWith("| ") || line.startsWith("| ---") || line.startsWith("| :---")) {
-      continue;
-    }
-    const parts = line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((p) => p.trim());
-    if (parts.length < 2) continue;
-    const linkMatch = parts[1].match(/\(https:\/\/wwaibio\.com\/(?:[a-zA-Z-]+\/)?qa\/([^)?#\s]+)(?:\?[^)]*)?\)/);
-    if (!linkMatch) continue;
-    const slug = linkMatch[1].trim();
-    const urlMatch = parts[1].match(/\((https:\/\/wwaibio\.com\/[^)\s]+)\)/);
-    entries.push({
-      slug,
-      question: parts[0],
-      section_category: sectionTitle,
-      category: normalizeCategory(sectionTitle),
-      canonical_url: stripUtm(urlMatch ? urlMatch[1] : `https://wwaibio.com/qa/${slug}`),
-    });
-  }
-  return entries;
-}
-
-function parseGuideQuestionsBySlug(mdText) {
-  const map = new Map();
-  for (const item of parseObservationGuides(mdText)) {
-    map.set(item.slug, item.question);
-  }
-  return map;
-}
-
-function parseNgssMatrix(mdText) {
-  const standards = [];
-  for (const rawLine of mdText.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    const mCode = line.match(/^\|\s*\*\*([^*]+)\*\*\s*\|/);
-    if (!mCode) continue;
-    const parts = line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((p) => p.trim());
-    if (parts.length < 3) continue;
-    const code = mCode[1].trim();
-    const focus = parts[1];
-    const slugs = [];
-    const seen = new Set();
-    for (const m of parts[2].matchAll(/https:\/\/wwaibio\.com\/(?:[a-zA-Z-]+\/)?specimens\/([a-z0-9-]+)/gi)) {
-      const slug = m[1].toLowerCase();
-      if (!seen.has(slug)) {
-        seen.add(slug);
-        slugs.push(slug);
-      }
-    }
-    standards.push({ code, focus, slide_slugs: slugs });
-  }
-  return standards;
-}
-
-function tokenize(text) {
-  return String(text || "")
-    .toLowerCase()
-    .split(/[^a-z0-9\u4e00-\u9fff]+/i)
-    .filter((t) => t.length >= 1);
-}
-
-function scoreMatch(haystackParts, rawQuery, tokens) {
-  if (!rawQuery) return 1;
-  const q = rawQuery.toLowerCase();
-  const joined = haystackParts.join(" ").toLowerCase();
-  let score = 0;
-  if (haystackParts[0] && haystackParts[0].toLowerCase() === q) score += 100;
-  else if (haystackParts[0] && haystackParts[0].toLowerCase().includes(q)) score += 40;
-  if (joined.includes(q)) score += 25;
-  for (const tok of tokens) {
-    if (haystackParts[0] && haystackParts[0].toLowerCase().includes(tok)) score += 10;
-    else if (joined.includes(tok)) score += 4;
-  }
-  return score;
-}
-
-export function loadCatalog(docsDir = process.env.WWAI_DOCS_DIR || DEFAULT_DOCS_DIR) {
-  const atlasEn = safeReadUtf8(path.join(docsDir, "SPECIMEN_ATLAS_EN.md"));
-  const atlasZh = safeReadUtf8(path.join(docsDir, "SPECIMEN_ATLAS_ZH.md"));
-  const atlasZhTw = safeReadUtf8(path.join(docsDir, "SPECIMEN_ATLAS_ZH_TW.md"));
-  const guidesEn = safeReadUtf8(path.join(docsDir, "OBSERVATION_GUIDES_EN.md"));
-  const guidesZh = safeReadUtf8(path.join(docsDir, "OBSERVATION_GUIDES_ZH.md"));
-  const guidesZhTw = safeReadUtf8(path.join(docsDir, "OBSERVATION_GUIDES_ZH_TW.md"));
-  const ngssMd = safeReadUtf8(path.join(docsDir, "NGSS_CURRICULUM_MATRIX.md"));
-
-  if (!atlasEn) {
-    throw new Error(`Specimen dataset not found in ${docsDir}/SPECIMEN_ATLAS_EN.md`);
-  }
-
-  const zhTitles = parseAtlasTitlesBySlug(atlasZh);
-  const zhTwTitles = parseAtlasTitlesBySlug(atlasZhTw);
-  const zhQuestions = parseGuideQuestionsBySlug(guidesZh);
-  const zhTwQuestions = parseGuideQuestionsBySlug(guidesZhTw);
-  const ngssStandards = parseNgssMatrix(ngssMd);
-
-  const slugToNgss = new Map();
-  for (const std of ngssStandards) {
-    for (const s of std.slide_slugs) {
-      if (!slugToNgss.has(s)) slugToNgss.set(s, []);
-      if (!slugToNgss.get(s).includes(std.code)) slugToNgss.get(s).push(std.code);
-    }
-  }
-
-  const slides = parseSpecimenAtlas(atlasEn).map((s) => ({
+export function loadCatalog(
+  dataPath = process.env.WWAI_CATALOG_PATH || DEFAULT_DATA_PATH,
+  docsDir = process.env.WWAI_DOCS_DIR || DEFAULT_DOCS_DIR
+) {
+  const raw = safeReadJson(dataPath) || loadFallbackFromDocs(docsDir);
+  const slides = (raw.slides || []).map((s) => ({
     ...s,
-    title_zh: zhTitles.get(s.slug) || "",
-    title_zh_tw: zhTwTitles.get(s.slug) || "",
-    ngss_codes: slugToNgss.get(s.slug) || [],
-    optics_calibration: Object.fromEntries(
-      s.magnifications.filter((m) => REFERENCE_OPTICS[m]).map((m) => [m, REFERENCE_OPTICS[m]])
-    ),
+    canonical_url: stripUtm(`${SITE_BASE}/specimens/${s.slug}`),
   }));
-
-  const guides = parseObservationGuides(guidesEn).map((g) => ({
+  const guides = (raw.guides || []).map((g) => ({
     ...g,
-    question_zh: zhQuestions.get(g.slug) || "",
-    question_zh_tw: zhTwQuestions.get(g.slug) || "",
+    canonical_url: stripUtm(`${SITE_BASE}/qa/${g.slug}`),
+  }));
+  const ngssStandards = raw.ngss_standards || [];
+  const comparisons = (raw.comparisons || []).map((c) => ({
+    ...c,
+    canonical_url: stripUtm(`${SITE_BASE}${c.path}`),
   }));
 
   const slidesBySlug = new Map(slides.map((s) => [s.slug.toLowerCase(), s]));
@@ -255,12 +217,15 @@ export function loadCatalog(docsDir = process.env.WWAI_DOCS_DIR || DEFAULT_DOCS_
   for (const s of slides) {
     categoryCounts[s.category] = (categoryCounts[s.category] || 0) + 1;
   }
+  const openCount = slides.filter((s) => s.interactive_open).length;
+  const count400x = slides.filter((s) => (s.magnifications || []).includes("400x")).length;
+  const count1000x = slides.filter((s) => (s.magnifications || []).includes("1000x")).length;
 
   return {
-    docsDir,
     slides,
     guides,
     ngssStandards,
+    comparisons,
     slidesBySlug,
     guidesBySlug,
     categoryCounts,
@@ -273,18 +238,27 @@ export function loadCatalog(docsDir = process.env.WWAI_DOCS_DIR || DEFAULT_DOCS_
 
       const scored = [];
       for (const s of slides) {
-        if (catFilter && s.category !== catFilter && !s.section_category.toLowerCase().includes(catFilter)) {
-          continue;
-        }
-        if (ngssFilter && !s.ngss_codes.some((c) => c.toUpperCase() === ngssFilter)) {
-          continue;
-        }
-        const score = scoreMatch(
-          [s.slug, s.title, s.title_zh, s.title_zh_tw, s.scientific_name, s.section_category, s.ngss_codes.join(" ")],
+        if (catFilter && s.category !== catFilter) continue;
+        if (ngssFilter && !(s.ngss_codes || []).some((c) => c.toUpperCase() === ngssFilter)) continue;
+
+        let score = scoreMatch(
+          s.title,
+          [
+            s.slug,
+            s.title_zh,
+            s.title_zh_tw,
+            s.latin_name,
+            s.summary,
+            s.category,
+            (s.ngss_codes || []).join(" "),
+            s.preset_prompt,
+          ],
           rawQ,
           tokens
         );
         if (rawQ && score <= 0) continue;
+        // Surface instant sign-in-free interactive slides first when relevance is comparable
+        if (s.interactive_open) score += rawQ ? 12 : 100;
         scored.push({ score, slide: s });
       }
       scored.sort((a, b) => b.score - a.score || a.slide.title.localeCompare(b.slide.title));
@@ -294,60 +268,143 @@ export function loadCatalog(docsDir = process.env.WWAI_DOCS_DIR || DEFAULT_DOCS_
       const q = String(slideInput || "").trim();
       let slide = null;
       if (!q) {
-        slide = slidesBySlug.get("onion-epidermis") || slides[0];
+        slide = slidesBySlug.get("onion-epidermis") || slides.find((s) => s.interactive_open) || slides[0];
       } else {
         slide = slidesBySlug.get(q.toLowerCase()) || this.searchSlides({ query: q, limit: 1 })[0] || null;
       }
       if (!slide) return null;
-      const relatedGuides = this.searchGuides(slide.title, 3);
-      const selectedMag = preferredMag && slide.magnifications.includes(preferredMag.toLowerCase())
-        ? preferredMag.toLowerCase()
-        : slide.magnifications[0] || "40x";
+
+      const linkedGuides = (slide.linked_guide_slugs || [])
+        .map((slug) => guidesBySlug.get(String(slug).toLowerCase()))
+        .filter(Boolean);
+      const relatedGuides = linkedGuides.length ? linkedGuides : this.searchGuides(slide.title, 3);
+
+      const reqMag = String(preferredMag || "").trim().toLowerCase().replace("×", "x");
+      const availMags = slide.magnifications || [];
+      const hasRequested = !reqMag || availMags.includes(reqMag);
+      const selectedMag = reqMag && availMags.includes(reqMag)
+        ? reqMag
+        : availMags[availMags.length - 1] || "40x";
+      const calibrationUmPerPx = slide.calibration_um_per_px?.[selectedMag] ?? null;
+
       return {
         slide,
+        requested_magnification: reqMag || null,
+        requested_magnification_available: hasRequested,
         selected_magnification: selectedMag,
+        calibration_um_per_px: calibrationUmPerPx,
         selected_optics: REFERENCE_OPTICS[selectedMag] || null,
-        related_guides: relatedGuides,
+        magnification_note:
+          reqMag && !hasRequested
+            ? `This specific slide currently includes photographed optical stages [${availMags.join(", ")}] (no ${reqMag} capture yet; reference optics for ${reqMag} are shown for context while ${reqMag} oil-immersion captures expand).`
+            : null,
+        related_guides: relatedGuides.slice(0, 3),
       };
     },
-    searchGuides(topicOrSlug = "", limit = 5) {
+    searchGuides(topicOrSlug = "", limit = 3) {
       const rawQ = String(topicOrSlug || "").trim();
-      if (!rawQ) return guides.slice(0, limit);
+      const cap = Math.max(1, Math.min(10, Number.isFinite(Number(limit)) ? Number(limit) : 3));
+      if (!rawQ) return guides.slice(0, cap);
       const exact = guidesBySlug.get(rawQ.toLowerCase());
       if (exact) return [exact];
       const tokens = tokenize(rawQ);
       const scored = [];
       for (const g of guides) {
         const score = scoreMatch(
-          [g.slug, g.question, g.question_zh, g.question_zh_tw, g.section_category],
+          g.title,
+          [
+            g.slug,
+            g.title_zh,
+            g.title_zh_tw,
+            g.description,
+            (g.keywords || []).join(" "),
+            g.preset_prompt,
+            g.category,
+            g.linked_specimen_slug,
+          ],
           rawQ,
           tokens
         );
         if (score > 0) scored.push({ score, guide: g });
       }
       scored.sort((a, b) => b.score - a.score || a.guide.slug.localeCompare(b.guide.slug));
-      return scored.slice(0, Math.max(1, Math.min(10, limit))).map((x) => x.guide);
+      return scored.slice(0, cap).map((x) => x.guide);
     },
     getNgss(ngssCode = "") {
       const code = String(ngssCode || "").trim().toUpperCase();
       const matched = code
         ? ngssStandards.filter((n) => n.code.toUpperCase() === code)
         : ngssStandards;
-      return matched.map((n) => ({
-        ...n,
-        slides: n.slide_slugs.map((slug) => slidesBySlug.get(slug)).filter(Boolean),
+      return matched.map((n) => {
+        const mapped = (n.slide_slugs || [])
+          .map((slug) => slidesBySlug.get(slug.toLowerCase()))
+          .filter(Boolean);
+        mapped.sort((a, b) => Number(b.interactive_open) - Number(a.interactive_open) || a.title.localeCompare(b.title));
+        return { ...n, slides: mapped };
+      });
+    },
+    compareKitsAndOptics({ query = "", claimed_magnification = null, kind = "", limit = 6 } = {}) {
+      const cap = Math.max(1, Math.min(12, Number.isFinite(Number(limit)) ? Number(limit) : 6));
+      const kindFilter = String(kind || "").trim().toLowerCase();
+      const rawQ = String(query || "").trim();
+      const tokens = tokenize(rawQ);
+
+      const scored = [];
+      for (const c of comparisons) {
+        if (kindFilter && c.kind !== kindFilter) continue;
+        let score = scoreMatch(c.title, [c.slug, c.kind], rawQ, tokens);
+        if (rawQ && score <= 0) continue;
+        // Prioritize hardware/kit versus guides for shopping & optical claim queries
+        if (c.kind === "versus") score += 15;
+        else if (c.kind === "slide-sets") score += 8;
+        scored.push({ score, item: c });
+      }
+      scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+      const matchedGuides = scored.slice(0, cap).map((x) => ({
+        ...x.item,
+        guide_url: attributedUrl(x.item.canonical_url, "mcp_compare_kit"),
       }));
+
+      // Recommend 3 instant sign-in-free interactive slides so shoppers can test real slides immediately
+      const recommendedSlides = this.searchSlides({ query: rawQ && !/(amscope|amazon|toy|kit|box|slide|microscope|1000|100000|national|geographic)/i.test(rawQ) ? rawQ : "", limit: 3 })
+        .filter((s) => s.interactive_open)
+        .slice(0, 3)
+        .map((s) => ({
+          slug: s.slug,
+          title: s.title,
+          magnifications: s.magnifications,
+          interactive_url: attributedUrl(s.canonical_url, "mcp_compare_try_slide"),
+        }));
+
+      return {
+        optical_claim_check: evaluateOpticalClaim(claimed_magnification),
+        comparison_guides: matchedGuides,
+        try_live_open_slides: recommendedSlides,
+        compare_hub_url: attributedUrl(`${SITE_BASE}/compare`, "mcp_compare_hub"),
+        optical_specs_url: attributedUrl(`${SITE_BASE}/about`, "mcp_compare_about"),
+        verifiable_differences: [
+          `${openCount} real stained optical slides open immediately in the browser with zero sign-in (part of ${slides.length} total catalog slides).`,
+          "No microscope focusing alignment, oil cleanup, or broken glass slide / coverslip handling hazard.",
+          "Calibrated micron (µm) scale bars and side-by-side dual-specimen comparison on Wwai Bio.",
+          "Physical kits remain valuable for practicing hands-on slide preparation and knob focusing.",
+        ],
+      };
     },
     getSummary() {
       return {
+        version: "1.3.0",
         total_slides: slides.length,
+        interactive_open_slides: openCount,
+        slides_with_400x: count400x,
+        slides_with_1000x: count1000x,
         total_observation_guides: guides.length,
         total_ngss_standards: ngssStandards.length,
+        total_kit_comparison_guides: comparisons.length,
         categories: categoryCounts,
         supported_languages: ["en", "zh-Hans", "zh-Hant"],
         optical_reference_lenses: Object.keys(REFERENCE_OPTICS),
         mode: "standalone-local-offline",
-        canonical_site: "https://wwaibio.com/",
+        canonical_site: attributedUrl(`${SITE_BASE}/`, "mcp_summary"),
       };
     },
   };
