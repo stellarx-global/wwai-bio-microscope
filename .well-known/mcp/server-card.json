@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.wwaibio/microscope",
+  "title": "Wwai Bio Microscope",
+  "description": "Real optical biology digital microscope with calibrated micron scale bars (40x-400x), NGSS curriculum mapping, microscope kit comparisons, and 200+ photographed biological glass slides.",
+  "version": "1.3.1",
+  "websiteUrl": "https://wwaibio.com",
+  "repository": {
+    "url": "https://github.com/stellarx-global/wwai-bio-microscope",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.wwaibio.com/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
+}
