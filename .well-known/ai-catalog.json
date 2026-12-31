@@ -1,0 +1,25 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://stellarx-global.github.io/wwai-bio-microscope",
+    "displayName": "Wwai Bio",
+    "documentationUrl": "https://stellarx-global.github.io/wwai-bio-microscope/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:wwaibio.com:microscope:mcp",
+      "displayName": "Wwai Bio Microscope",
+      "description": "Real optical biology digital microscope with calibrated micron scale bars (40x-400x), NGSS curriculum mapping, microscope kit comparisons, and 200+ photographed biological glass slides.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://stellarx-global.github.io/wwai-bio-microscope/.well-known/mcp/server-card.json",
+      "tags": [
+        "biology",
+        "microscopy",
+        "science",
+        "education",
+        "ngss",
+        "mcp"
+      ]
+    }
+  ]
+}
